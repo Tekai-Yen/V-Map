@@ -1,0 +1,13 @@
+{
+  "purpose": "Compare confidence before and after self-conditioning when deciding whether to increase the visual budget from 8 to 32 frames.",
+  "gpu": 2,
+  "threshold": 0.99,
+  "threshold_source": "Already frozen in the prior 8/32-frame development controllers and visual-routing protocol. Do not retune.",
+  "policies": ["always8_joint", "always32_joint", "initial_confidence", "post_exit_confidence"],
+  "initial_confidence": "Read the first generated option label using the unchanged model input and sequential decoder. If its probability is below 0.99 or no label is available, invoke the frozen 32-frame joint policy. Do not finish 8-frame reasoning before choosing the visual budget.",
+  "post_exit_confidence": "Run the frozen 8-frame joint policy and use confidence at its exit, then fall back to the same frozen 32-frame policy below 0.99. This is the prior view-routing confidence control.",
+  "pilot_rule": "Proceed only if initial-confidence routing has no development harms versus the 32-frame joint policy and mean encoded frames below 32. Otherwise close without inspecting its prospective routing metrics.",
+  "diagnostic_data": "Reuse existing complete 8/32-frame trajectories; no redundant diagnostic GPU runs.",
+  "actual_online_subset": "First 18 MMVU plus first 18 TempCompass videos from the frozen prospective manifest; every method executes its actual branches.",
+  "interpretation": "Exploratory follow-up after original outcomes on the 300 videos were known. No new threshold fitting, global optimality, or visual-grounding claim."
+}

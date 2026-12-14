@@ -1,0 +1,12 @@
+{
+  "purpose": "If shared jobs contaminate prospective latency, repeat a fixed matched subset on any GPU observed to be idle after the existing queues finish.",
+  "selection_uses_outcomes": false,
+  "questions": "First 12 MMVU and first 12 TempCompass prospective manifest entries, same questions for every policy/profile.",
+  "profiles": ["auto_f8", "auto_f16", "auto_f32", "auto_f64", "auto_f32_highres", "auto_f8_highres", "auto_f16_highres", "videor1_f32"],
+  "policies": "Full, original auto, prefix_hybrid64, and already frozen joint for answer-first profiles. New matched-budget profiles transfer the original 32-frame joint policy unchanged. Native: full, joint, conservative policy, raw095 and normalized095 DEER-style controls.",
+  "profile_order": "Interleave all same-checkpoint visual profiles and the fixed initial-confidence route within each question, rotating order. This controls profile-order drift and compares adaptive routing against fixed 16-frame baselines.",
+  "max_idle_wait_hours": 4,
+  "eligible_gpus": [0, 1, 2, 3, 4, 5],
+  "no_other_process_termination": true,
+  "accuracy_source": "Use all 300 source-independent questions for main accuracy estimates. The 24-question subset is for matched latency, not profile selection."
+}

@@ -1,0 +1,19 @@
+{
+  "experiment": "training_free_selective_visual_reinspection",
+  "declared_before_shifted_view_prospective_inference": true,
+  "development": "same original 66 MMVU development questions",
+  "holdout": "same 300 source-disjoint prospective questions; no parameters fitted on these outcomes",
+  "view_a": "eight uniform frames",
+  "view_b": "eight midpoint frames; chronological order preserved",
+  "fallback": "32 uniform frames",
+  "confidence_only_thresholds": [0.99, 0.995, 0.999, 1.01],
+  "agreement_thresholds": [0.95, 0.99, 0.995],
+  "conditional_high_thresholds": [0.995, 0.999, 1.01],
+  "conditional_agreement_thresholds": [0.95, 0.99],
+  "selection": "Within each routing family, minimize development latency proxy subject to accuracy >= full 32-frame development accuracy minus 1 percentage point. Proxy coefficients come only from clean GPU development calibration. Freeze before opening shifted-view holdout results.",
+  "max_hours": 30,
+  "collection_gpu": 4,
+  "timing_gpu": 1,
+  "timing_waits_for_primary_timing_completion": true,
+  "novelty_scope": "Exploratory course-project combination of sparse-view agreement and selective reinspection; no claim of being the first multi-view video method."
+}

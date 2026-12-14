@@ -1,0 +1,13 @@
+{
+  "purpose": "A cheap KV-reusing candidate-history sensitivity guard before accepting a sparse-video answer, replacing an expensive second video view.",
+  "gpu": 2,
+  "max_hours": 4,
+  "wait_for": "prefix_prefill_status complete",
+  "confidence_threshold": 0.99,
+  "families": ["always8_fast", "always32_joint", "confidence", "rival_guard", "deferred_guard", "both_guards"],
+  "branches": "At a single 8-frame video prefill, read the initial option via boxed prefix; probe again after forcing the runner-up option as an initial candidate; probe after the officially allowed deferral response. Crop KV after each branch. No additional video encoding for those probes.",
+  "routing": "Accept the valid initial answer above the fixed 0.99 confidence threshold only when the selected guard agrees. Otherwise invoke the already frozen 32-frame joint controller. All branch and fallback costs count.",
+  "fitting": "No new thresholds are fit. The 0.99 threshold and 32-frame fallback controller were frozen in earlier development selection.",
+  "expansion_rule": "Expand beyond the 66-question development pilot only if a guarded family has fewer harms versus 32-frame joint than confidence-only routing, remains within 1 percentage point of 32-frame joint accuracy, and has mean encoded frames below 32. Otherwise close this branch.",
+  "interpretation": "Exploratory follow-up inspired by candidate-history sensitivity; original baseline outcomes on the 300 videos were known. This is not an independent new benchmark or proof of visual grounding."
+}

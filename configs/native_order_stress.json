@@ -1,0 +1,12 @@
+{
+  "purpose": "Stress-test the development-frozen native stopping rules under cyclic option reordering, addressing premature candidate commitment without tuning on reordered outcomes.",
+  "gpu": 4,
+  "sources_per_dataset": 24,
+  "selection": "First 24 source-independent eligible rows per dataset in the existing prospective manifest; exclude label-dependent questions/options before selection, without consulting predictions.",
+  "orders": "All cyclic orders. Reuse original-order native traces; collect every nonzero rotation with gold labels remapped by semantic identity.",
+  "models": "Native Video-R1 only; same 32-frame visual budget, official native prompt and greedy BF16 backend.",
+  "policies": "Full, frozen conservative margin, normalized095 periodic, fixed128, and validity-only diagnostic. No threshold or prompt changes.",
+  "uncertainty": "Question/source is the bootstrap unit. Report per-source average accuracy across orders and semantic order instability; variants are correlated observations.",
+  "max_hours": 8,
+  "interpretation": "Follow-up stress test after original-order outcomes were known; reordered native outcomes were unopened at declaration. This does not turn the original 300-video experiment into a new independent dataset."
+}

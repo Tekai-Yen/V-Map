@@ -1,0 +1,11 @@
+{
+  "purpose": "Mechanism analysis: distinguish vocabulary option mass, conditional option certainty, and conditioning on an earlier candidate, without collecting another complete thought trajectory.",
+  "profiles": ["auto_f8", "auto_f32"],
+  "gpu": 2,
+  "max_hours": 4,
+  "data": "The existing 300 original-source videos; descriptive follow-up, no new controller fitting.",
+  "conditions": ["initial", "same_candidate", "deferred", "rival_candidate"],
+  "control": "All four probes reuse the same video/question prefill and restore its KV cache. Same-candidate versus deferred contrasts explicit candidate history at the same forced-answer readout format. Initial versus later probes also changes format, so do not attribute that entire difference to anchoring.",
+  "candidate_choice": "The model's own first choice and runner-up; never the gold answer.",
+  "analysis": "Report raw/conditional probabilities of the initial candidate, entropy, validity, answer changes, and original-initial readout fidelity. Stratify by correctness only after inference. No latency or visual-grounding guarantee."
+}

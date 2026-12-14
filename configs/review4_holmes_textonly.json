@@ -1,0 +1,168 @@
+{
+  "frozen_at": 1797156348.7740293,
+  "frozen_at_utc": "2026-12-13T10:05:48.774030+00:00",
+  "manifest_sha256": "e6e20d0503e2d2926c6e17a126472079ad0b6c89cc99ce2d58e745b8d2732feb",
+  "main_protocol_sha256": "6e02fdf2fd859ded1e5426b274065ed71862e1c5d5211eae3b545e3ba3cfe5e2",
+  "source_sha256": {
+    "scripts/review4_visual_budget.py": "ab895a8489ec68b9dc4432feada647bb924e401623091cff476bce9769952d3f",
+    "scripts/review4_runtime.py": "e033b4cea3062776f91d2d0d9bd144d1895988b745e33ead24aebd065d0590dd",
+    "scripts/review4_common.py": "6c9013e0adcf5b7bfce12476eb44b5c711dcc6841edbfbbad7e192370fdc7307",
+    "scripts/review4_hard_transfer.py": "fc9af27659e53b43a9f4856686e6bfd09b04013185f29137988b9fc6cd2366ed",
+    "scripts/round2_policy.py": "0bdd6d99cdea1c362a3d5cca6fbc62f6bdf48a27937637031b2e7cace0d23f59",
+    "scripts/run_round1.py": "1bd2086bfc9d56e9d9371e95b655c4f821151b710e6408385416f1a8fb9ae269",
+    "scripts/common.py": "c0571b98c19f430b5588f537ef81763c9dfce7cdd0fa88b5fb8fa261b0550b7e"
+  },
+  "selected_ids": [
+    "holmes_-9efDDdJAyM_199",
+    "holmes_-lzle9PARKM_272",
+    "holmes_-xApFdcFSQw_286",
+    "holmes_F7xgMxMsV1M_647",
+    "holmes_JNYV55-JWbc_1550",
+    "holmes_NFJcYjIFFQ4_1068",
+    "holmes_PQfzlHRaHY4_468",
+    "holmes_PeTee-_B2Qc_1797",
+    "holmes_Pk8VSekcKos_1533",
+    "holmes_Q0gx_D--iDw_592",
+    "holmes_QGfDD8bs8uo_1292",
+    "holmes_UpCf-P5hahk_1540",
+    "holmes_UteTr0Fih88_348",
+    "holmes_WKO4sYSCPYA_1405",
+    "holmes_Wviig-kHa2k_984",
+    "holmes_ZHgSrPUYwmw_1701",
+    "holmes_ZUOVewu2SWs_226",
+    "holmes_ck-ir1GIN5Y_1321",
+    "holmes_cwZBsS6oQCU_991",
+    "holmes_d3X-6Rmryh4_1765",
+    "holmes_fH09BxG31pE_1041",
+    "holmes_fpuRAmbcfKo_1303",
+    "holmes_hONqhN5xbFs_1383",
+    "holmes_l4dFCBRK_Oo_785",
+    "holmes_lahsduilfbd_146",
+    "holmes_qKTSekyZWh0_730",
+    "holmes_sSTVff65Eu0_1439",
+    "holmes_wNUDdcXXMuo_1465"
+  ],
+  "expected_sources": 28,
+  "expected_requests": 56,
+  "profiles": [
+    "native_textonly",
+    "direct_textonly"
+  ],
+  "model": {
+    "id": "Video-R1/Video-R1-7B",
+    "revision": "e6840e4cdc86b484b05aacdcb5c88ad3d7ef3d76",
+    "path": "/tmp/tekai324_deer/models/Video-R1-7B",
+    "processor_path": "/tmp/tekai324_deer/models/Video-R1-7B-processor-compat",
+    "answer_format": "answer_tag"
+  },
+  "max_new_tokens": 2048,
+  "checkpoints": [
+    0,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "policies": [
+    {
+      "name": "full",
+      "gate": "none",
+      "mode": "full"
+    },
+    {
+      "name": "V-MAP075",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "margin",
+      "threshold": 0.75
+    },
+    {
+      "name": "normalized090",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "normalized",
+      "threshold": 0.9
+    },
+    {
+      "name": "t0_margin075",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "margin",
+      "threshold": 0.75,
+      "allowed_checkpoints": [
+        0
+      ]
+    },
+    {
+      "name": "fixed0",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 0
+    },
+    {
+      "name": "fixed8",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 8
+    },
+    {
+      "name": "fixed16",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 16
+    },
+    {
+      "name": "fixed32",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 32
+    },
+    {
+      "name": "fixed64",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 64
+    },
+    {
+      "name": "fixed128",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 128
+    },
+    {
+      "name": "fixed256",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 256
+    },
+    {
+      "name": "fixed512",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 512
+    }
+  ],
+  "direct_instruction": "Please provide only the single option letter (A, B, C, D, E, or F) within the <answer> </answer> tags.",
+  "answer_format": "answer_tag",
+  "visual_input": "absent; user content retains text component and removes video component only",
+  "selection": "Exactly all 28 nested64 IDs from earlier frozen outcome-blind manifest, four/type; no new source selection.",
+  "outcome_blind_design": "Preparer did not inspect new Holmes model answers/scores before freeze; main generation may already be underway. All older project outcomes were previously inspected.",
+  "no_target_tuning": true,
+  "explanations_in_model_input": false,
+  "max_hours": 1,
+  "max_attempts_per_item": 2,
+  "max_gpu_memory_fraction": 0.24,
+  "min_free_mib": 40960,
+  "gpu0_release_required": true,
+  "gpu0_release_environment": "REVIEW4_TEXTONLY_GPU0_RELEASED=1",
+  "timing": "Diagnostic full trajectories include unused probes, not online latency.",
+  "scope": "Question-only original-task accuracy versus identical-source intact video at 32/64 frames. Not altered-video robustness, new holdout, or a grounding guarantee.",
+  "primary_questions": [
+    "Does absent visual input account for reasoning-budget effects?",
+    "On the same sources, does more video evidence or more decoding improve correctness?"
+  ],
+  "publication_gate": "Only complete profiles; paired comparison waits for complete matching main native32/direct32/native64/direct64 groups."
+}

@@ -1,0 +1,105 @@
+{
+  "frozen_at": 1797054945.8894508,
+  "families": {
+    "raw": {
+      "policy": {
+        "name": "fine_devsafe_raw",
+        "gate": "none",
+        "mode": "confidence",
+        "threshold": 0.74
+      },
+      "development_metrics": {
+        "policy": {
+          "name": "fine_devsafe_raw",
+          "gate": "none",
+          "mode": "confidence",
+          "threshold": 0.74
+        },
+        "n": 66,
+        "accuracy": 0.6060606060606061,
+        "mean_decode_tokens": 354,
+        "mean_probe_input_tokens": 44.86363636363637,
+        "mean_probe_calls": 6.409090909090909,
+        "estimated_mean_seconds": 6.186971750738325,
+        "harms_vs_full": 0,
+        "gains_vs_full": 0,
+        "accuracy_delta_vs_full": 0.0,
+        "completed_full_n": 66,
+        "accuracy_delta_on_completed_full": 0.0,
+        "exit_stages": {
+          "final": 49,
+          "intermediate": 17
+        }
+      }
+    },
+    "normalized": {
+      "policy": {
+        "name": "fine_devsafe_normalized",
+        "gate": "none",
+        "mode": "confidence",
+        "threshold": 0.82,
+        "score": "normalized"
+      },
+      "development_metrics": {
+        "policy": {
+          "name": "fine_devsafe_normalized",
+          "gate": "none",
+          "mode": "confidence",
+          "threshold": 0.82,
+          "score": "normalized"
+        },
+        "n": 66,
+        "accuracy": 0.6212121212121212,
+        "mean_decode_tokens": 133.6060606060606,
+        "mean_probe_input_tokens": 22.90909090909091,
+        "mean_probe_calls": 3.272727272727273,
+        "estimated_mean_seconds": 2.1489022368155983,
+        "harms_vs_full": 0,
+        "gains_vs_full": 1,
+        "accuracy_delta_vs_full": 0.015151515151515152,
+        "completed_full_n": 66,
+        "accuracy_delta_on_completed_full": 0.015151515151515152,
+        "exit_stages": {
+          "intermediate": 51,
+          "final": 15
+        }
+      }
+    },
+    "margin": {
+      "policy": {
+        "name": "fine_devsafe_margin",
+        "gate": "none",
+        "mode": "confidence",
+        "threshold": 0.66,
+        "score": "margin"
+      },
+      "development_metrics": {
+        "policy": {
+          "name": "fine_devsafe_margin",
+          "gate": "none",
+          "mode": "confidence",
+          "threshold": 0.66,
+          "score": "margin"
+        },
+        "n": 66,
+        "accuracy": 0.6212121212121212,
+        "mean_decode_tokens": 121.24242424242425,
+        "mean_probe_input_tokens": 21.318181818181817,
+        "mean_probe_calls": 3.0454545454545454,
+        "estimated_mean_seconds": 1.9880653743166476,
+        "harms_vs_full": 0,
+        "gains_vs_full": 1,
+        "accuracy_delta_vs_full": 0.015151515151515152,
+        "completed_full_n": 66,
+        "accuracy_delta_on_completed_full": 0.015151515151515152,
+        "exit_stages": {
+          "intermediate": 52,
+          "final": 14
+        }
+      }
+    }
+  },
+  "grid": "0.00 to 1.00 inclusive, step 0.01 for every score",
+  "development": "Original66 MMVU dev only, zero observed dev harms, minimum output tokens; no target fitting",
+  "scope": "Sensitivity supplement declared before any completed Video-MME aggregate; old300 evaluation is post-hoc. Primary margin0.75 and all previous freezes remain unchanged."
+}

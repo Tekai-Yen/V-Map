@@ -1,0 +1,69 @@
+{
+  "design": {
+    "created_at": 1797173739.844838,
+    "hypotheses": [
+      {
+        "name": "one16",
+        "stages": [
+          16
+        ],
+        "early_margin": 0.75
+      },
+      {
+        "name": "sparse8_32",
+        "stages": [
+          8,
+          32
+        ],
+        "early_margin": 0.75
+      },
+      {
+        "name": "sparse16_32",
+        "stages": [
+          16,
+          32
+        ],
+        "early_margin": 0.75
+      }
+    ],
+    "baseline": {
+      "name": "fixed32",
+      "stages": [
+        32
+      ],
+      "early_margin": 0.75
+    },
+    "source_sha256": "69d89ebdc7c70d7439a016361f2e1d8f3225a847b9e80dbc7efec005c242f84a",
+    "input_sha256": {
+      "results/round2/videor1_f32__holdout.jsonl": "0104a87c1d74482a873e25fea0f4846949624a5a6ad35f559c55dd1fadb3a355",
+      "results/external/videor1_f32.jsonl": "e9a53367d1ea169c207345b750563eb3961e8e03acb17d63a4b4ea5beebf907b",
+      "results/review3/nextqa_native.jsonl": "18b6fe9411b7d629c33b694fc2ecc3bde45ec02cab25a38d0a519bd5022a583d"
+    },
+    "source_scope": "Old660 explicitly reused as development; no old660 confirmation claim.",
+    "late_freeze": "Holmes generation completed before this new branch. No Holmes outputs/summaries read by developer before policy freeze; later evaluation is exploratory transfer, not primary confirmation.",
+    "new_target_inputs_read": [],
+    "learning": false,
+    "threshold_search": false,
+    "selection": "min output among finite candidates and Fixed32 with training accuracy >= Fixed32 minus .01; ties input/name",
+    "cold_checks": [
+      "leave_dataset_out",
+      "source5fold"
+    ],
+    "cost": "Every reached readout costs 1 output plus actual recorded suffix input; visual prefill unchanged, no extra prefill. Output tokens do not imply measured latency.",
+    "novelty": "Schedule correction/simple control only; no new margin, utility, or early-exit estimator."
+  },
+  "selected": {
+    "name": "sparse8_32",
+    "stages": [
+      8,
+      32
+    ],
+    "early_margin": 0.75
+  },
+  "frozen_at": 1797173739.9541976,
+  "training_n": 660,
+  "policy_api": "review4_improved_policy.decision(prefix, policy)",
+  "replay_api": "review4_improved_policy.replay(record, policy)",
+  "closed_rule": "No retuning after export. Evaluate frozen export only; require new unseen confirmation and actual online latency before replacing method.",
+  "all_hypotheses_preserved": true
+}

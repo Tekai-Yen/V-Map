@@ -1,0 +1,221 @@
+{
+  "protocol_version": 2,
+  "frozen_at": 1797240732.0722916,
+  "manifest_sha256": "79ab8c07856ad8a51a0df6b3d072586baf5575a14ae394f62307e2977edff19f",
+  "source_sha256": {
+    "scripts/review4_see_or_think.py": "aa2d4ddd4e6270442c282354c004defa8f1b4b0c8505130e6fa025e81585d5a6",
+    "scripts/review4_see_or_think_analysis.py": "159b7e513e06f959df248476c1d85277adb975af7c0102bb9d1127bcb133ff82",
+    "scripts/review4_see_or_think_prep.py": "53cfe01d7adbf6d6c7d31a552ecd97ac74b2d2fb6ee06bd6eff3c19ceea81759",
+    "scripts/review4_runtime.py": "e033b4cea3062776f91d2d0d9bd144d1895988b745e33ead24aebd065d0590dd",
+    "scripts/review4_common.py": "6c9013e0adcf5b7bfce12476eb44b5c711dcc6841edbfbbad7e192370fdc7307",
+    "scripts/run_round1.py": "1bd2086bfc9d56e9d9371e95b655c4f821151b710e6408385416f1a8fb9ae269",
+    "scripts/round2_policy.py": "0bdd6d99cdea1c362a3d5cca6fbc62f6bdf48a27937637031b2e7cace0d23f59",
+    "scripts/common.py": "c0571b98c19f430b5588f537ef81763c9dfce7cdd0fa88b5fb8fa261b0550b7e",
+    "scripts/prepare_review4_holmes.py": "82cf7b5f1978e469f12f97d7e24fec93f294ae1e1f0748c36ac7160f5d005996",
+    "scripts/prepare_external.py": "c53b51dfb4d0c55cdc6aa5fad2b4d388c74f81a78cd35c1544a6e099b92dea2a"
+  },
+  "model": {
+    "id": "Video-R1/Video-R1-7B",
+    "revision": "e6840e4cdc86b484b05aacdcb5c88ad3d7ef3d76",
+    "path": "/tmp/tekai324_deer/models/Video-R1-7B",
+    "processor_path": "/tmp/tekai324_deer/models/Video-R1-7B-processor-compat",
+    "answer_format": "answer_tag"
+  },
+  "frames": {
+    "direct32": 32,
+    "native32": 32,
+    "direct64": 64
+  },
+  "max_pixels": 100352,
+  "min_pixels": 12544,
+  "max_new_tokens": 2048,
+  "native_checkpoints": [
+    0,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "attention_implementation": "sdpa (unchanged, no custom masks)",
+  "readout": {
+    "suffix": "<answer",
+    "label_tokens": [
+      ">A",
+      ">B",
+      ">C",
+      ">D",
+      ">E",
+      ">F"
+    ],
+    "note": "Direct32 greedily emits \"<\", \"answer\", \">X\"; readouts read the merged >X tokens, normalized over six options."
+  },
+  "views": [
+    {
+      "name": "even16",
+      "kind": "even"
+    },
+    {
+      "name": "odd16",
+      "kind": "odd"
+    }
+  ],
+  "view_unit": "True subset prefill: frames 0,2,..,30 or 1,3,..,31 of the cached 32 uniformly sampled frames; fps recomputed from subset timestamps exactly as get_frames does; same direct_tag prompt and processor settings.",
+  "bald_members": [
+    "even16",
+    "odd16"
+  ],
+  "bald_full_member": false,
+  "readouts": {
+    "full": "direct32 KV cache + \"<answer\" (cache cropped back before greedy direct32 generation)",
+    "even16/odd16": "separate prefill of prompt+\"<answer\" on the subset video",
+    "text": "separate prefill, same text prompt without video content"
+  },
+  "actions": {
+    "direct32": "direct_tag prompt, 32 frames, greedy generation (same as review4 direct32)",
+    "fixed32": "native32 trajectory, readout at 32 thought tokens; invalid/early end -> native final (round2_policy.replay_dense fixed budget 32)",
+    "direct64": "direct_tag prompt, 64 frames, separate prefill (same as review4 direct64)",
+    "full": "native32 full reasoning final answer"
+  },
+  "comparators_logged": {
+    "vmap075": {
+      "name": "V-MAP075",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "margin",
+      "threshold": 0.75
+    }
+  },
+  "analysis": {
+    "actions": [
+      "direct32",
+      "fixed32",
+      "direct64",
+      "full"
+    ],
+    "single_baselines_for_reference": [
+      "direct32",
+      "fixed32",
+      "direct64"
+    ],
+    "router": "if perceptual_mi > tau_see -> direct64; elif aleatoric > tau_think -> think_action; else direct32",
+    "router_features_used": [
+      "perceptual_mi",
+      "aleatoric"
+    ],
+    "logged_not_routed": [
+      "full_margin",
+      "visual_reliance_kl",
+      "total",
+      "view_answer_agreement",
+      "perceptual_mi_with_full"
+    ],
+    "bald_members": "even16 and odd16 true-subset views only (full-32 not a member)",
+    "grid": {
+      "see_quantiles": [
+        0.0,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95,
+        null
+      ],
+      "think_quantiles": [
+        0.0,
+        0.25,
+        0.5,
+        0.7,
+        0.85,
+        null
+      ],
+      "think_actions": [
+        "fixed32",
+        "full"
+      ],
+      "quantile_semantics": "thresholds = dev feature quantiles (outcome-free); 0.0 -> -inf (always), None -> +inf (never)"
+    },
+    "ltt": {
+      "epsilon": 0.03,
+      "delta": 0.1,
+      "loss": "l_i=(1[policy wrong]-1[B wrong]+1)/2 in [0,1]; H0: E[l] >= (epsilon+1)/2, i.e. acc(B)-acc(policy) >= epsilon",
+      "reference_B": "single baseline in {direct32,fixed32,direct64} with highest dev accuracy (tie: lower mean cost); data-dependent choice is conservative for the router",
+      "p_value": "Waudby-Smith--Ramdas hedged-capital (predictable plug-in, c=0.75), order by sha256(id)",
+      "multiplicity": "fixed-sequence testing at level delta, ordered by fraction of dev items routed away from B (features only), ties by config key; stop at first non-rejection",
+      "selection": "among valid configs, lowest mean composed seconds; tie -> higher dev accuracy"
+    },
+    "ablation": "total-entropy-only router with the same structure (total replaces both MI and aleatoric), same grid quantiles and LTT",
+    "cost": "composed per-item wall seconds: router = direct32 preprocess+prefill + full readout on the direct32 cache + both true-subset view prefills (even16/odd16, preprocess+forward; protocol v2) + chosen action; text-only prefill logged but excluded (visual reliance not routed); direct32 action adds its decode; fixed32/full use native replay_dense estimated_seconds; direct64 = its preprocess+prefill+decode. Secondary: generated tokens (+3 readout tokens for router).",
+    "early_kill": {
+      "oracle3_gain_min": 0.03,
+      "auroc": "perceptual MI vs 1[direct64 correct and direct32 wrong], 95% bootstrap CI lower bound must exceed 0.5",
+      "nontrivial_policy": "at least two actions each receive >=5% of dev items",
+      "rule": "if kill: FINDINGS negative; run frozen test only if dev policy non-trivial"
+    },
+    "success": "test router accuracy minus best test single in {direct32,fixed32,direct64}: paired bootstrap 95% CI lower > 0, AND router mean composed seconds <= that baseline",
+    "bootstrap": {
+      "reps": 10000,
+      "seed": 20261214,
+      "unit": "source (one question per source)"
+    }
+  },
+  "smoke_gates": {
+    "cache_restored_exact": "all",
+    "generation_identical_after_readout": "all",
+    "text_only_readout_differs": "max abs normalized prob diff > 0.05 on >= 2 of 3 items",
+    "view_readouts_differ": "some view diff > 1e-3 on >= 1 item",
+    "direct32_direct64_native_final_match_existing": "all 3 items"
+  },
+  "max_gpu_memory_fraction": 0.24,
+  "min_free_mib": 28000,
+  "resource_amendment": "User-authorized 2026-12-13/14 (via coordinator): admission min free lowered to 28000 MiB; memory fraction .24, two observations 20 s apart, one worker per GPU, never stop other processes. User accepts risk to co-located jobs.",
+  "admission_observations": 2,
+  "admission_interval_s": 20,
+  "max_attempts_per_item": 2,
+  "max_launches_per_shard": 3,
+  "shards": 2,
+  "shard_rule": "sorted id index modulo 2 within split; no outcomes",
+  "deadline": "2026-12-15T12:00:00+08:00",
+  "gold_isolation": "answer/Explanation removed before model input; gold attached after generation",
+  "timing": "Per-component wall seconds with torch.cuda.synchronize on shared GPUs: diagnostic only, not isolated latency.",
+  "limitations": [
+    "Even/odd 16-frame views are interleaved subsets of the same clip, so they probe sensitivity to temporal sampling density, not removal of whole segments.",
+    "Dev uses official Holmes train split videos (test split exhausted); test uses fresh test-split sources, 18/type."
+  ],
+  "negative_finding_v1": "KV-cache masking of video positions does not remove visual evidence (see amendments / smoke_gpu_attempt3_kvmask.json).",
+  "amendments": [
+    {
+      "at": "2026-12-14T00:22:32+08:00",
+      "file": "scripts/review4_see_or_think.py",
+      "old_sha256": "c4a508b2aa15a81e5ca5531b79444e29bbc4b5d2322793935f1e15899f6438b0",
+      "new_sha256": "fcbdbb186dbb157f5d63ea5dc4562ea82bb84d6b634a08d60d84c54e3fcf0b73",
+      "change": "Wrap direct32_with_probes call in torch.inference_mode(); smoke OOMed at 0.24 memory cap because autograd retained vision-encoder activations. No change to inputs, probes, scoring, manifest, or thresholds. Zero dev/test records existed.",
+      "by": "root session"
+    },
+    {
+      "at": "2026-12-14T00:28:02+08:00",
+      "file": "scripts/review4_see_or_think.py",
+      "old_sha256": "fcbdbb186dbb157f5d63ea5dc4562ea82bb84d6b634a08d60d84c54e3fcf0b73",
+      "new_sha256": "e5ecada715c638c7d4df475409f9d53a6f92513a8fbad026583da14b7d46007e",
+      "change": "Move inference_mode into direct32_with_probes itself (smoke also called it directly). Same science; zero dev/test records.",
+      "by": "root session"
+    },
+    {
+      "at": "2026-12-14T17:32:12+0800",
+      "by": "see_or_think agent (requested by root/user)",
+      "file": "scripts/review4_see_or_think.py + analysis",
+      "superseded_protocol": "configs/review4_see_or_think.v1_kvmask.json",
+      "superseded_protocol_sha256": "1757b54cdbb2bc6d1538f4ef72804a24fd7e02b6737c42c482d6703138aeaa76",
+      "change": "Replace KV-cache-masked views (4 views) with TRUE frame-subset prefills: K=2 views (even 16 / odd 16 of the same 32 sampled frames, same prompt/processor), and a real text-only prefill (no video) for p_text. BALD over the 2 views only (full-32 not a member; MI-with-full logged as diagnostic). Router cost now includes the full readout + both view prefills; text-only prefill logged but excluded from router cost (VR not routed). Smoke gates updated (KV-mask gates dropped; real text-only must differ by >0.05 on >=2/3 items; views differ; direct32/direct64/native final answers match existing). Manifest, epsilon, delta, grid quantiles, LTT, test-once rule unchanged; grid feature names unchanged.",
+      "reason": "GPU smoke failed closed: masking ALL video positions in the cache changed the readout by only 0.0006, 0.0080, 0.0024 (max abs normalized prob); text/question KV already absorbed the visual evidence, so KV-masked views are not valid perceptual views.",
+      "records_at_change": 0
+    }
+  ],
+  "splits": {
+    "dev": 210,
+    "test": 126
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "experiment": "review3_native_visual_mechanistic_pilot",
+  "storage": "/tmp/tekai324_deer/review3/visual",
+  "seed": 20261213,
+  "target_sources": 24,
+  "minimum_fresh_sources": 24,
+  "sources_per_dataset_if_existing": 12,
+  "conditions": ["intact", "temporal_pair_shuffle", "matched_replacement"],
+  "checkpoint": 128,
+  "max_new_tokens": 2048,
+  "max_hours": 6,
+  "frames": 32,
+  "max_pixels": 100352,
+  "min_pixels": 12544,
+  "probe_suffix": "\n</think>\n<answer>",
+  "diagnostic_threshold": 0.95,
+  "question": "On fixed source-stratified questions, does replacing the evidence reduce native Video-R1 full-answer accuracy and change whether continuing after the 128-thought-token answer probe rescues or ruins the decision? Does temporal pair shuffling have a weaker or task-specific effect?",
+  "falsification": "An unchanged or improved replacement accuracy, with source-paired uncertainty including zero, does not support a claim that this pilot demonstrates useful visual grounding. Confidence or token changes alone are not evidence of grounding. Temporal-shuffle insensitivity alone cannot falsify visual use because many questions are order invariant.",
+  "selection": "Audit all current config JSON and result JSON/JSONL source identities against raw metadata. Prefer local unused source groups; if fewer than 24 local unused sources exist in total, use 12 existing round2 holdout sources per dataset, round-robin over subject/dimension using ID hashes only. Freeze before new outcomes. Never select using answer values, correctness, confidence, generated reasoning, or intervention outcomes.",
+  "interpretation": "Exploratory diagnostic after original benchmark results were inspected. If local fresh-source availability is insufficient, explicitly descriptive existing-source mechanistic pilot; never report it as independent confirmation. Each condition generates its own reasoning from its own video and identical question. No original-video thought prefix is copied to a perturbed video.",
+  "stop": "Exactly 24 sources x 3 conditions, one greedy continuation each; no threshold search, extra checkpoints or outcome-based sample expansion. Stop before starting a new record after six hours of runner wall time; resume preserves the same frozen manifest. Report partial source triples and missingness. OOM or cache/protocol/hash failures stop immediately without automatic retry or reduced visual budgets."
+}

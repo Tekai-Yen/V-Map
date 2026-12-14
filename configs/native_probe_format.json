@@ -1,0 +1,19 @@
+{
+  "purpose": "Separate option-token mass from conditional option certainty when transferring a raw-confidence stopping rule to a native think-first video model.",
+  "gpu": 0,
+  "max_hours": 12,
+  "wait_for": "worker1_status complete; original GPU 0 collection has ended",
+  "suffixes": {
+    "original": "\n</think>\n<answer>",
+    "newline": "\n</think>\n<answer>\n",
+    "space": "\n</think>\n<answer> ",
+    "newline_space": "\n</think>\n<answer>\n "
+  },
+  "selection": "Choose the suffix with greatest mean option mass at the first development checkpoint among suffixes with at least the original next-token validity rate. No correctness labels are used.",
+  "expansion_rule": "Expand only if the chosen suffix improves mean development option mass by at least 0.10 and reconstructed original categorical probe decisions mismatch at no more than 1% of checkpoints. Otherwise close the formatting branch; normalized-confidence remains the simpler existing control.",
+  "fixed_threshold": 0.95,
+  "stop_schedule": [64, 128, 256, 512],
+  "inference": "Teacher-force only already generated trunk tokens up to each checkpoint; do not feed any future token or gold answer to a probe. Compare reconstructed original probes to stored probes to quantify numerical drift.",
+  "validation": "Actual greedy online execution on 24 fixed prospective videos checks the replay outputs and measured runtime. Main accuracy uses all 300 original-source videos.",
+  "interpretation": "Mechanism follow-up after aggregate original outcomes were inspected. Do not claim a new independent benchmark or a new invention of option normalization."
+}

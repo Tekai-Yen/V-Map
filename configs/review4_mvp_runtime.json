@@ -1,0 +1,944 @@
+{
+  "frozen_at": 1797174205.0507896,
+  "manifest_sha256": "e167048c0152a63a3457f833bdb1154a67798fc3922d92926b2ee29a5c998463",
+  "selection_sha256": "0e12ae35252eb216ae3f88dc7a273e0058e381bcc0735c69cc6c7f75d17a11ad",
+  "source_sha256": {
+    "scripts/review4_mvp.py": "baedd3ad78c92370a41818fb0f4740371e891ea0a746bb5c1670501cf4162032",
+    "scripts/prepare_review4_mvp.py": "f994dfb83bf6ed29d49003ff909dc2b8f34fe7c4ea307d75d7af016a111d07f1",
+    "scripts/prepare_external.py": "c53b51dfb4d0c55cdc6aa5fad2b4d388c74f81a78cd35c1544a6e099b92dea2a",
+    "scripts/review4_sparse_online.py": "516f712a27a7c7989157ef55c5f8d31ea1aaa4cb76d48b0790321bd622a26685",
+    "scripts/review4_improved_policy.py": "69d89ebdc7c70d7439a016361f2e1d8f3225a847b9e80dbc7efec005c242f84a",
+    "scripts/review4_runtime.py": "e033b4cea3062776f91d2d0d9bd144d1895988b745e33ead24aebd065d0590dd",
+    "scripts/review4_common.py": "6c9013e0adcf5b7bfce12476eb44b5c711dcc6841edbfbbad7e192370fdc7307",
+    "scripts/review4_headroom.py": "c551aa594fc85544a6e2e905d495d94228710a20eec2508c6a3e9d588ac2a701",
+    "scripts/review4_hard_transfer.py": "fc9af27659e53b43a9f4856686e6bfd09b04013185f29137988b9fc6cd2366ed",
+    "scripts/review4_holmes_latency.py": "70c34087bcbf0ba9960906ab8fc00d0a21501a86c7f59a2d233860050ca6d7a5",
+    "scripts/round2_policy.py": "0bdd6d99cdea1c362a3d5cca6fbc62f6bdf48a27937637031b2e7cace0d23f59",
+    "scripts/run_round1.py": "1bd2086bfc9d56e9d9371e95b655c4f821151b710e6408385416f1a8fb9ae269",
+    "scripts/common.py": "c0571b98c19f430b5588f537ef81763c9dfce7cdd0fa88b5fb8fa261b0550b7e"
+  },
+  "sparse_policy_sha256": "12732b19c6dc3043bf35ca4e469d4d03340237d81642ddd5eb88615bc2edc0a5",
+  "sparse_adapter_config_sha256": "a98a0e320c09559bd6910e780ad0f59f7c69d8cb6b903842c1255d092ffbdd0d",
+  "route_sha256": "fbb7ef898627adafb73fe64869d3a2217b55f0e4c8ba80c1b30248c0a458af4d",
+  "sparse_policy": {
+    "name": "sparse8_32",
+    "stages": [
+      8,
+      32
+    ],
+    "early_margin": 0.75
+  },
+  "model": {
+    "id": "Video-R1/Video-R1-7B",
+    "revision": "e6840e4cdc86b484b05aacdcb5c88ad3d7ef3d76",
+    "path": "/tmp/tekai324_deer/models/Video-R1-7B",
+    "processor_path": "/tmp/tekai324_deer/models/Video-R1-7B-processor-compat",
+    "answer_format": "answer_tag"
+  },
+  "policies": [
+    {
+      "name": "full",
+      "gate": "none",
+      "mode": "full"
+    },
+    {
+      "name": "V-MAP075",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "margin",
+      "threshold": 0.75
+    },
+    {
+      "name": "normalized090",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "normalized",
+      "threshold": 0.9
+    },
+    {
+      "name": "t0_margin075",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "margin",
+      "threshold": 0.75,
+      "allowed_checkpoints": [
+        0
+      ]
+    },
+    {
+      "name": "fixed0",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 0
+    },
+    {
+      "name": "fixed8",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 8
+    },
+    {
+      "name": "fixed16",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 16
+    },
+    {
+      "name": "fixed32",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 32
+    },
+    {
+      "name": "fixed64",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 64
+    },
+    {
+      "name": "fixed128",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 128
+    },
+    {
+      "name": "fixed256",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 256
+    },
+    {
+      "name": "fixed512",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 512
+    }
+  ],
+  "dev_route": {
+    "name": "route_margin0.5",
+    "mode": "route32",
+    "threshold": 0.5,
+    "probe_t0": false,
+    "continue_on_disagreement": false
+  },
+  "seed": 2026121402,
+  "schedule": [
+    {
+      "id": "mvp_08b868b7d87dd6b8_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_08b868b7d87dd6b8_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_08f1c39f49b3e6e7_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_08f1c39f49b3e6e7_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_145d88ec8dc517ad_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_145d88ec8dc517ad_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_15ccc84e1fc3d3b7_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_15ccc84e1fc3d3b7_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_185fa7666c275293_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_185fa7666c275293_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_3e376e39afe7a546_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_3e376e39afe7a546_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_408c86d2d1f0769d_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_408c86d2d1f0769d_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_423876f3fdc2b610_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_423876f3fdc2b610_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_4509ef4adcc6e25a_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_4509ef4adcc6e25a_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_4b70a5c654a51da9_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_4b70a5c654a51da9_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_4f580129d966a052_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_4f580129d966a052_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_548fe0f8aa7428e1_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_548fe0f8aa7428e1_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_5b58a5dff5343299_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_5b58a5dff5343299_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_62b4df561fc052ce_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_62b4df561fc052ce_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_6f4688dd1d60ee72_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_6f4688dd1d60ee72_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_725bcfab9bc8a7d7_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_725bcfab9bc8a7d7_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_7891889086e2dd51_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_7891889086e2dd51_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_93d0513950ac58c5_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_93d0513950ac58c5_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_a41813900607b3b1_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_a41813900607b3b1_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_bac0b07ecaf2067f_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_bac0b07ecaf2067f_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_c17f335bfb008871_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_c17f335bfb008871_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_d6d86f28f48a8972_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_d6d86f28f48a8972_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_e623b605022beceb_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_e623b605022beceb_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_edc34375f958368f_1",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_edc34375f958368f_2",
+      "profile": "native"
+    },
+    {
+      "id": "mvp_08b868b7d87dd6b8_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_08b868b7d87dd6b8_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_08f1c39f49b3e6e7_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_08f1c39f49b3e6e7_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_145d88ec8dc517ad_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_145d88ec8dc517ad_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_15ccc84e1fc3d3b7_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_15ccc84e1fc3d3b7_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_185fa7666c275293_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_185fa7666c275293_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_3e376e39afe7a546_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_3e376e39afe7a546_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_408c86d2d1f0769d_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_408c86d2d1f0769d_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_423876f3fdc2b610_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_423876f3fdc2b610_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_4509ef4adcc6e25a_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_4509ef4adcc6e25a_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_4b70a5c654a51da9_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_4b70a5c654a51da9_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_4f580129d966a052_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_4f580129d966a052_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_548fe0f8aa7428e1_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_548fe0f8aa7428e1_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_5b58a5dff5343299_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_5b58a5dff5343299_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_62b4df561fc052ce_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_62b4df561fc052ce_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_6f4688dd1d60ee72_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_6f4688dd1d60ee72_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_725bcfab9bc8a7d7_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_725bcfab9bc8a7d7_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_7891889086e2dd51_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_7891889086e2dd51_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_93d0513950ac58c5_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_93d0513950ac58c5_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_a41813900607b3b1_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_a41813900607b3b1_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_bac0b07ecaf2067f_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_bac0b07ecaf2067f_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_c17f335bfb008871_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_c17f335bfb008871_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_d6d86f28f48a8972_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_d6d86f28f48a8972_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_e623b605022beceb_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_e623b605022beceb_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_edc34375f958368f_1",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_edc34375f958368f_2",
+      "profile": "direct"
+    },
+    {
+      "id": "mvp_08b868b7d87dd6b8_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_08b868b7d87dd6b8_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_08b868b7d87dd6b8_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_08b868b7d87dd6b8_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_bac0b07ecaf2067f_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_bac0b07ecaf2067f_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_bac0b07ecaf2067f_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_bac0b07ecaf2067f_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_725bcfab9bc8a7d7_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_725bcfab9bc8a7d7_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_725bcfab9bc8a7d7_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_725bcfab9bc8a7d7_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_93d0513950ac58c5_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_93d0513950ac58c5_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_93d0513950ac58c5_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_93d0513950ac58c5_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_62b4df561fc052ce_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_62b4df561fc052ce_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_62b4df561fc052ce_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_62b4df561fc052ce_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_145d88ec8dc517ad_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_145d88ec8dc517ad_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_145d88ec8dc517ad_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_145d88ec8dc517ad_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_6f4688dd1d60ee72_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_6f4688dd1d60ee72_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_6f4688dd1d60ee72_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_6f4688dd1d60ee72_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_e623b605022beceb_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_e623b605022beceb_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_e623b605022beceb_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_e623b605022beceb_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_15ccc84e1fc3d3b7_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_15ccc84e1fc3d3b7_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_15ccc84e1fc3d3b7_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_15ccc84e1fc3d3b7_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_3e376e39afe7a546_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_3e376e39afe7a546_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_3e376e39afe7a546_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_3e376e39afe7a546_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_08f1c39f49b3e6e7_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_08f1c39f49b3e6e7_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_08f1c39f49b3e6e7_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_08f1c39f49b3e6e7_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_d6d86f28f48a8972_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_d6d86f28f48a8972_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_d6d86f28f48a8972_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_d6d86f28f48a8972_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_4509ef4adcc6e25a_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_4509ef4adcc6e25a_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_4509ef4adcc6e25a_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_4509ef4adcc6e25a_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_c17f335bfb008871_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_c17f335bfb008871_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_c17f335bfb008871_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_c17f335bfb008871_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_a41813900607b3b1_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_a41813900607b3b1_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_a41813900607b3b1_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_a41813900607b3b1_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_4f580129d966a052_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_4f580129d966a052_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_4f580129d966a052_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_4f580129d966a052_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_edc34375f958368f_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_edc34375f958368f_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_edc34375f958368f_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_edc34375f958368f_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_185fa7666c275293_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_185fa7666c275293_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_185fa7666c275293_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_185fa7666c275293_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_408c86d2d1f0769d_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_408c86d2d1f0769d_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_408c86d2d1f0769d_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_408c86d2d1f0769d_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_423876f3fdc2b610_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_423876f3fdc2b610_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_423876f3fdc2b610_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_423876f3fdc2b610_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_4b70a5c654a51da9_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_4b70a5c654a51da9_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_4b70a5c654a51da9_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_4b70a5c654a51da9_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_548fe0f8aa7428e1_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_548fe0f8aa7428e1_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_548fe0f8aa7428e1_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_548fe0f8aa7428e1_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_5b58a5dff5343299_1",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_5b58a5dff5343299_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_5b58a5dff5343299_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_5b58a5dff5343299_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_7891889086e2dd51_2",
+      "profile": "online_fixed32"
+    },
+    {
+      "id": "mvp_7891889086e2dd51_2",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_7891889086e2dd51_1",
+      "profile": "online_sparse8_32"
+    },
+    {
+      "id": "mvp_7891889086e2dd51_1",
+      "profile": "online_fixed32"
+    }
+  ],
+  "expected_requests": 192,
+  "profile_requests": {
+    "native": 48,
+    "direct": 48,
+    "online_fixed32": 48,
+    "online_sparse8_32": 48
+  },
+  "pairs": 24,
+  "members": 48,
+  "repeats": 1,
+  "frames": 32,
+  "max_pixels": 100352,
+  "min_pixels": 12544,
+  "max_new_tokens": 2048,
+  "checkpoints": [
+    0,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "max_gpu_memory_fraction": 0.24,
+  "min_free_mib": 40960,
+  "max_seconds": 3600,
+  "max_attempts": 2,
+  "native_instruction": "Video-R1 reasoning instruction with option examples replaced by only A or B.",
+  "direct_instruction": "Please provide only the single option letter (A or B) within the <answer> </answer> tags.",
+  "warmup_id": "mvp_9256b506f4a896a7_1",
+  "warmup_profiles": [
+    "native",
+    "direct",
+    "online_fixed32",
+    "online_sparse8_32"
+  ],
+  "warmup_requests": 4,
+  "warmup_excluded": true,
+  "target_refit": false,
+  "pair_metric": "Both members correct; preserve each member. 24pair clusters for all uncertainty, never48 independent questions.",
+  "scope": "Synthetic-physics 24pair pilot, not full official MVP score; released-model training exposure unknown; 24pair clusters, not48 independent sources.",
+  "prior_target_scope": "Sparse selected on old660 only; Holmes late exploratory evaluation is not used for retuning. This new MVP source selection predates any MVP generation.",
+  "measurement": "Actual online processor/chat/H2D + visual prefill + trunk decode + required probes; frames preloaded before timer. Exclude model loading, warmup, frame/cache I/O, GPU audits and output writes. Shared admitted GPU, no isolated speed claim.",
+  "complete_gate": "All192 unique keys and all48 native/direct source IDs; native/direct full scoring raw hashes; exact online answer/trunk prefix/probe counts/input costs match frozen replay. Retain mismatches without retrying for agreement.",
+  "source_selection": "Official pair IDs and video paths only; vertex-disjoint48 synthetic videos. Labels/question/candidates poisoning cannot change selected pair order.",
+  "prelaunch_amendment": "results/review4/mvp/prelaunch_amendment.json",
+  "measurement_timer": "Unchanged DenseRunner.collect internal synchronized diagnostic_wall_seconds includes processor/H2D/prefill/trunk/probes/gate; excludes outer adapter source verification audit I/O. Outer wrapper time retained separately.",
+  "independent_gate_amendment": "results/review4/mvp/independent_gate_amendment.json"
+}

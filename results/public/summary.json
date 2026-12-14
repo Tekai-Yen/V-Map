@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "curated_on": "2026-12-15",
+  "timezone": "Asia/Taipei",
+  "provenance": "Curated public aggregate after completed experiments; not raw generation logs or independent rerun.",
+  "original_main_660": {
+    "scope": "Cross-stage descriptive pooling; MMVU180, TempCompass120, Video-MME180, NExT-QA180.",
+    "n": 660,
+    "full": {
+      "accuracy_pct": 70.61,
+      "mean_output_tokens": 424.6
+    },
+    "vmap075": {
+      "accuracy_pct": 70.91,
+      "mean_output_tokens": 141.0
+    },
+    "fixed32": {
+      "accuracy_pct": 70.91,
+      "mean_output_tokens": 49.5
+    }
+  },
+  "holmes_original140": {
+    "n": 140,
+    "full_correct": 67,
+    "vmap075_correct": 66,
+    "fixed32_correct": 63,
+    "direct32_correct": 66
+  },
+  "mvp": {
+    "pairs": 24,
+    "members": 48,
+    "correct": {
+      "full": 42,
+      "vmap075": 42,
+      "fixed32": 41,
+      "sparse": 41,
+      "direct": 40
+    },
+    "both_correct_pairs_each": 18,
+    "sparse_vs_fixed32_identical_predictions": true,
+    "shared_paired_mean_seconds": {
+      "sparse": 2.065732,
+      "fixed32": 2.726951
+    },
+    "speed_ratio": 1.32,
+    "ratio_ci95": [
+      1.1858,
+      1.5523
+    ]
+  },
+  "see_or_think": {
+    "status": "closed-negative",
+    "independent_audit_status": "pass_with_scientific_limitations",
+    "development_n": 210,
+    "primary_test_n": 126,
+    "test_primary": {
+      "direct32": {
+        "accuracy": 0.3968253968253968,
+        "mean_seconds": 1.1199605431525954,
+        "mean_tokens": 7,
+        "correct": 50
+      },
+      "fixed32": {
+        "accuracy": 0.4365079365079365,
+        "mean_seconds": 3.1468975695759234,
+        "mean_tokens": 38.8968253968254,
+        "correct": 55
+      },
+      "direct64": {
+        "accuracy": 0.4365079365079365,
+        "mean_seconds": 1.7893278609872574,
+        "mean_tokens": 7,
+        "correct": 55
+      },
+      "full": {
+        "accuracy": 0.40476190476190477,
+        "mean_seconds": 26.947938252824343,
+        "mean_tokens": 434.53968253968253,
+        "correct": 51
+      },
+      "vmap075": {
+        "accuracy": 0.40476190476190477,
+        "mean_seconds": 13.884030227556766,
+        "mean_tokens": 208.64285714285714,
+        "correct": 51
+      },
+      "see_or_think": {
+        "accuracy": 0.4365079365079365,
+        "mean_seconds": 3.6572363917043225,
+        "mean_tokens": 10,
+        "actions": {
+          "direct64": 126
+        },
+        "correct": 55
+      },
+      "ablation_total_only": {
+        "accuracy": 0.40476190476190477,
+        "mean_seconds": 2.737062716050931,
+        "mean_tokens": 10,
+        "actions": {
+          "direct64": 47,
+          "direct32": 79
+        },
+        "correct": 51
+      },
+      "oracle3": {
+        "accuracy": 0.5158730158730159,
+        "mean_seconds": null,
+        "mean_tokens": null,
+        "correct": 65
+      },
+      "oracle4": {
+        "accuracy": 0.5238095238095238,
+        "mean_seconds": null,
+        "mean_tokens": null,
+        "correct": 66
+      }
+    },
+    "test_comparisons": {
+      "see_or_think_vs_direct32": {
+        "acc_diff": 0.03968253968253968,
+        "acc_diff_ci95": [
+          -0.007936507936507936,
+          0.09523809523809523
+        ],
+        "seconds_diff": 2.5372758485517273,
+        "seconds_diff_ci95": [
+          2.399504401673016,
+          2.6797306623627684
+        ]
+      },
+      "see_or_think_vs_fixed32": {
+        "acc_diff": 0,
+        "acc_diff_ci95": [
+          -0.07142857142857142,
+          0.07142857142857142
+        ],
+        "seconds_diff": 0.510338822128399,
+        "seconds_diff_ci95": [
+          0.22143194386513815,
+          0.6753052949151468
+        ]
+      },
+      "see_or_think_vs_direct64": {
+        "acc_diff": 0,
+        "acc_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "seconds_diff": 1.867908530717065,
+        "seconds_diff_ci95": [
+          1.755440016576488,
+          1.9836135280673348
+        ]
+      },
+      "see_or_think_vs_full": {
+        "acc_diff": 0.031746031746031744,
+        "acc_diff_ci95": [
+          -0.031746031746031744,
+          0.09523809523809523
+        ],
+        "seconds_diff": -23.29070186112002,
+        "seconds_diff_ci95": [
+          -24.91772491125656,
+          -21.707845705010676
+        ]
+      },
+      "see_or_think_vs_vmap075": {
+        "acc_diff": 0.031746031746031744,
+        "acc_diff_ci95": [
+          -0.031746031746031744,
+          0.09523809523809523
+        ],
+        "seconds_diff": -10.226793835852442,
+        "seconds_diff_ci95": [
+          -12.944498020682543,
+          -7.757069218441814
+        ]
+      },
+      "see_or_think_vs_ablation_total_only": {
+        "acc_diff": 0.031746031746031744,
+        "acc_diff_ci95": [
+          0.007936507936507936,
+          0.06349206349206349
+        ],
+        "seconds_diff": 0.9201736756533917,
+        "seconds_diff_ci95": [
+          0.7870242194353884,
+          1.064176477137066
+        ]
+      },
+      "ablation_total_only_vs_direct32": {
+        "acc_diff": 0.007936507936507936,
+        "acc_diff_ci95": [
+          -0.031746031746031744,
+          0.047619047619047616
+        ],
+        "seconds_diff": 1.6171021728983357,
+        "seconds_diff_ci95": [
+          1.4526184959529294,
+          1.7822403783340834
+        ]
+      },
+      "ablation_total_only_vs_fixed32": {
+        "acc_diff": -0.031746031746031744,
+        "acc_diff_ci95": [
+          -0.10317460317460317,
+          0.03968253968253968
+        ],
+        "seconds_diff": -0.4098348535249926,
+        "seconds_diff_ci95": [
+          -0.7497561820856635,
+          -0.17945258199636424
+        ]
+      },
+      "ablation_total_only_vs_direct64": {
+        "acc_diff": -0.031746031746031744,
+        "acc_diff_ci95": [
+          -0.06349206349206349,
+          -0.007936507936507936
+        ],
+        "seconds_diff": 0.9477348550636735,
+        "seconds_diff_ci95": [
+          0.784893324613453,
+          1.1053742407710248
+        ]
+      },
+      "ablation_total_only_vs_full": {
+        "acc_diff": 0,
+        "acc_diff_ci95": [
+          -0.05555555555555555,
+          0.05555555555555555
+        ],
+        "seconds_diff": -24.21087553677341,
+        "seconds_diff_ci95": [
+          -25.892803382050868,
+          -22.60114899389298
+        ]
+      },
+      "ablation_total_only_vs_vmap075": {
+        "acc_diff": 0,
+        "acc_diff_ci95": [
+          -0.05555555555555555,
+          0.05555555555555555
+        ],
+        "seconds_diff": -11.146967511505835,
+        "seconds_diff_ci95": [
+          -13.83560745821645,
+          -8.69483396880299
+        ]
+      }
+    },
+    "pooled336_descriptive": {
+      "direct32": {
+        "accuracy": 0.49107142857142855,
+        "mean_seconds": 1.2559801170760434,
+        "mean_tokens": 6.970238095238095,
+        "correct": 165
+      },
+      "fixed32": {
+        "accuracy": 0.5238095238095238,
+        "mean_seconds": 3.469808872596505,
+        "mean_tokens": 37.086309523809526,
+        "correct": 176
+      },
+      "direct64": {
+        "accuracy": 0.5297619047619048,
+        "mean_seconds": 1.9863836954963128,
+        "mean_tokens": 6.955357142857143,
+        "correct": 178
+      },
+      "full": {
+        "accuracy": 0.5178571428571429,
+        "mean_seconds": 30.97918956493543,
+        "mean_tokens": 437.7232142857143,
+        "correct": 174
+      },
+      "vmap075": {
+        "accuracy": 0.5178571428571429,
+        "mean_seconds": 14.426186754364087,
+        "mean_tokens": 194.42559523809524,
+        "correct": 174
+      },
+      "see_or_think": {
+        "accuracy": 0.5297619047619048,
+        "mean_seconds": 4.086724246081541,
+        "mean_tokens": 9.955357142857142,
+        "actions": {
+          "direct64": 336
+        },
+        "correct": 178
+      },
+      "ablation_total_only": {
+        "accuracy": 0.5089285714285714,
+        "mean_seconds": 2.998572631083551,
+        "mean_tokens": 9.955357142857142,
+        "actions": {
+          "direct32": 226,
+          "direct64": 110
+        },
+        "correct": 171
+      },
+      "oracle3": {
+        "accuracy": 0.6190476190476191,
+        "mean_seconds": null,
+        "mean_tokens": null,
+        "correct": 208
+      },
+      "oracle4": {
+        "accuracy": 0.625,
+        "mean_seconds": null,
+        "mean_tokens": null,
+        "correct": 210
+      }
+    },
+    "limitations": [
+      "Frozen main policy always selects direct64; its equality with that baseline is deterministic, not learned uncertainty decomposition success.",
+      "Shared-GPU per-component composed seconds; fixed32 and V-MAP costs are offline replay estimates, not direct online latency measurements.",
+      "Generated token metric excludes most input/prefill work; router adds three readout tokens, not all extra FLOPs.",
+      "Test126 is primary; dev210+test126 pooling is descriptive and cannot be treated as independent prospective confirmation.",
+      "Each source supplies one question; per-type test n=18. No equivalence claim or general more-frames guarantee.",
+      "AUROC positive means only action-correct/direct32-wrong; negatives include both-correct and both-wrong. It does not measure net action utility or mutually exclusive perceptual/reasoning causes.",
+      "LTT implementation is reproduced; this audit does not establish all formal population-risk assumptions for same-dev feature thresholds, reference-baseline selection and ordering.",
+      "One-test-evaluation claim is supported by retained artifacts and launcher logic; unlogged past reads cannot be disproved."
+    ]
+  },
+  "paper": {
+    "pages": 30,
+    "figures": 9,
+    "tables": 37,
+    "references": 23,
+    "includes_new_see_or_think_audit": false,
+    "sha256": "3ef69f8001d9ff55f6bb322d6a169d53ff3fd6e77ccc0e829f92636ed89d4587"
+  }
+}

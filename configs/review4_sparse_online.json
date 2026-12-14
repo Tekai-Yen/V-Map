@@ -1,0 +1,24 @@
+{
+  "frozen_at": 1797173928.8335586,
+  "stages": [
+    8,
+    32
+  ],
+  "early_margin": 0.75,
+  "frozen_policy_sha256": "12732b19c6dc3043bf35ca4e469d4d03340237d81642ddd5eb88615bc2edc0a5",
+  "source_sha256": {
+    "scripts/review4_sparse_online.py": "516f712a27a7c7989157ef55c5f8d31ea1aaa4cb76d48b0790321bd622a26685",
+    "scripts/review4_improved_policy.py": "69d89ebdc7c70d7439a016361f2e1d8f3225a847b9e80dbc7efec005c242f84a",
+    "scripts/review4_runtime.py": "e033b4cea3062776f91d2d0d9bd144d1895988b745e33ead24aebd065d0590dd",
+    "scripts/round2_policy.py": "0bdd6d99cdea1c362a3d5cca6fbc62f6bdf48a27937637031b2e7cace0d23f59",
+    "scripts/review4_common.py": "6c9013e0adcf5b7bfce12476eb44b5c711dcc6841edbfbbad7e192370fdc7307",
+    "scripts/run_round1.py": "1bd2086bfc9d56e9d9371e95b655c4f821151b710e6408385416f1a8fb9ae269",
+    "scripts/common.py": "c0571b98c19f430b5588f537ef81763c9dfce7cdd0fa88b5fb8fa261b0550b7e"
+  },
+  "online_api": "review4_sparse_online.collect_sparse(existing_review4_DenseRunner, model_row)",
+  "implementation": "Scoped process-local should_stop closure with finally restoration and sequential process lock; unchanged DenseRunner.collect and wants_checkpoint.",
+  "threading": "No concurrent unrelated collect in same process; separate worker processes are isolated.",
+  "novelty": false,
+  "gpu_launch_authorized_here": false,
+  "timing": "CPU fake-model test is functional only; actual GPU latency still required."
+}

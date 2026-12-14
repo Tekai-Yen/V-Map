@@ -1,0 +1,99 @@
+{
+  "frozen_at": 1797097910.438123,
+  "manifest_sha256": "dc558402f8700e54f60f9c2b00efb65f8707c3c9e4d3754778b643aeabb1cc13",
+  "profiles": [
+    "native",
+    "direct_boxed",
+    "direct_tag",
+    "auto",
+    "eva"
+  ],
+  "models": {
+    "videoauto": {
+      "id": "IVUL-KAUST/VideoAuto-R1-Qwen2.5-VL-7B",
+      "revision": "45af573b8f308749eba2a143c79d5637893352a5",
+      "path": "/tmp/tekai324_deer/models/VideoAuto-R1-Qwen2.5-VL-7B",
+      "answer_format": "boxed"
+    },
+    "videor1": {
+      "id": "Video-R1/Video-R1-7B",
+      "revision": "e6840e4cdc86b484b05aacdcb5c88ad3d7ef3d76",
+      "path": "/tmp/tekai324_deer/models/Video-R1-7B",
+      "processor_path": "/tmp/tekai324_deer/models/Video-R1-7B-processor-compat",
+      "answer_format": "answer_tag"
+    },
+    "eva": {
+      "id": "MaplesWCT/EVAThink",
+      "revision": "22cd77000d1aa5c22c3f9f01fbd07d14b95658b0",
+      "path": "/tmp/tekai324_deer/models/EVAThink-Qwen3-VL-8B"
+    }
+  },
+  "sources_sha256": {
+    "scripts/run_review3_nextqa.py": "97fd3a69ca46fad08fb4b0908877519a012888f28d03bfa6761df84d82e762e0",
+    "scripts/common.py": "513acaef4ca1b23152821b355096cbb0c2651652f32403025d0273cb7a109f34",
+    "scripts/run_round1.py": "1bd2086bfc9d56e9d9371e95b655c4f821151b710e6408385416f1a8fb9ae269",
+    "scripts/round2_runtime.py": "aa7f183d74b2c74b32b7d282ac4f4464e051aa2ab826e377d4d08847f0bb73e1",
+    "scripts/round2_policy.py": "0bdd6d99cdea1c362a3d5cca6fbc62f6bdf48a27937637031b2e7cace0d23f59",
+    "scripts/run_external.py": "a78144dcd2ea3d98aabfe669ead76240ff3c48b4d41d7f9fd7715cc4851db530",
+    "scripts/evathink_baseline.py": "78f4c05487df1601ca486ffa412eddd2c8319a488209fcd154df2bc14f870480",
+    "configs/round1.json": "e19466b81c688f402cee6089ab2609863455704f266d78828f0ca48460f328e6",
+    "configs/round2.json": "f3e93e9a435ca0250520c9332a5d8f0ecd68c898651494c90f3c30f6295a5154",
+    "results/round2/frozen_joint_selection.json": "dba2778ca205101070bd37783793752e07bfd4c26846786c6914a8aec6deb78f",
+    "configs/external_score_family_controls.json": "4d0416db3a5cf41a0e611deb7ac4204ca626097bf3f62c598e4c8aee0fd17448"
+  },
+  "max_gpu_memory_fraction": 0.24,
+  "shared_min_free_mib": 40960,
+  "max_hours": 36,
+  "max_attempts_per_row": 2,
+  "forbidden_gpu": 4,
+  "direct_tag_instruction": "Please provide only the single option letter (e.g., A, B, C, D, etc.) within the <answer> </answer> tags.",
+  "selection_uses_nextqa_outcomes": false,
+  "native_policies": [
+    {
+      "name": "full",
+      "gate": "none",
+      "mode": "full"
+    },
+    {
+      "name": "vmap_frozen075",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "margin",
+      "threshold": 0.75
+    },
+    {
+      "name": "normalized090",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "normalized",
+      "threshold": 0.9
+    },
+    {
+      "name": "t0_margin075",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "margin",
+      "threshold": 0.75,
+      "allowed_checkpoints": [
+        0
+      ]
+    },
+    {
+      "name": "fixed128",
+      "gate": "none",
+      "mode": "fixed",
+      "budget": 128
+    }
+  ],
+  "auto_policy": {
+    "name": "label_confidence_0.97_g0.99",
+    "gate": "label",
+    "mode": "confidence",
+    "threshold": 0.97,
+    "gate_threshold": 0.99
+  },
+  "decoder": "DenseRunner unchanged BF16 argmax/SDPA; native+auto collect full diagnostic probes; ordinary controls collect no probes",
+  "eva_decoder": "Existing evathink_baseline.predict unchanged HF generate semantics; Qwen3 factor32 resize/timestamps; plain question/options",
+  "scoring": "common.regrade_mcq",
+  "timing": "All execution times are uncontrolled diagnostic measurements, never clean latency."
+}

@@ -1,0 +1,11 @@
+{
+  "purpose": "Check whether conditional-margin adaptivity preserves baseline-correct decisions at similar actual latency to a fixed thought budget, including all probe overhead.",
+  "gpu": 2,
+  "data": "First 24 MMVU and first 24 TempCompass original-source holdout videos, selected by manifest order.",
+  "policies": ["full", "fixed128", "development-frozen conservative margin policy", "periodic raw095", "periodic normalized095", "dense normalized095"],
+  "no_new_threshold_fitting": true,
+  "order": "Rotate policy order within every video. Same BF16 backend, prompt, video preprocessing and actual online branches. Precache video frames and exclude warmups.",
+  "primary_accuracy_scope": "Main correctness and baseline-harm counts use all 300 videos. This 48-video subset measures runtime and validates replay.",
+  "gpu_audit": "Only requests with no other GPU compute process observed before and after are considered clean. No exclusivity guarantee.",
+  "max_hours": 8
+}

@@ -1,0 +1,14 @@
+{
+  "purpose": "At approximately matched visual-token budgets, compare allocating tokens to more timestamps versus larger spatial grids.",
+  "gpu": 4,
+  "max_hours": 8,
+  "profiles": [
+    {"name": "auto_f8_highres", "model": "videoauto", "frames": 8, "max_pixels": 401408, "reference": "auto_f32"},
+    {"name": "auto_f16_highres", "model": "videoauto", "frames": 16, "max_pixels": 401408, "reference": "auto_f64"}
+  ],
+  "controls": "Full decoding, fixed original prefix_hybrid64, and the existing 32-frame joint controller transferred unchanged. No new threshold fitting or outcome-based profile selection.",
+  "actual_budget": "Use product(video_grid_thw)/spatial_merge_size^2, including temporal tubelet processing. Compare actual tokens per question; frame rounding/aspect-ratio resizing can prevent exact equality.",
+  "matched_budget_sensitivity": "Additionally report questions whose actual visual-token ratio is between 0.85 and 1.15. This filter uses only input dimensions, never prediction correctness.",
+  "data": "The same 66 development questions and 300 original-source evaluation videos. Baseline outcomes have already been inspected: this is an exploratory follow-up budget experiment.",
+  "no_global_pareto_optimality_claim": true
+}

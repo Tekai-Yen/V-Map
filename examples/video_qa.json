@@ -1,0 +1,9 @@
+{
+  "video_path": "your-video.mp4",
+  "question": "Which object moves first in this video?",
+  "choices": {
+    "A": "The red ball",
+    "B": "The blue box",
+    "C": "Neither object moves"
+  }
+}

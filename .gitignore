@@ -1,0 +1,25 @@
+# Keep bulky/private assets outside the repository.
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.jsonl
+*.mp4
+*.avi
+*.mov
+*.safetensors
+*.pt
+*.pth
+*.parquet
+.DS_Store
+models/
+datasets/
+cache/
+caches/
+logs/
+configs/*manifest*.json
+results/review*/

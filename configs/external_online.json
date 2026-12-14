@@ -1,0 +1,43 @@
+{
+  "frozen_at": 1797054804.4236057,
+  "ids": [
+    "videomme_820-2",
+    "videomme_498-2",
+    "videomme_194-1",
+    "videomme_715-2",
+    "videomme_401-1",
+    "videomme_093-1",
+    "videomme_647-1",
+    "videomme_303-1",
+    "videomme_050-3",
+    "videomme_882-1",
+    "videomme_558-3",
+    "videomme_278-3",
+    "videomme_898-1",
+    "videomme_592-1",
+    "videomme_299-3",
+    "videomme_780-1",
+    "videomme_479-3",
+    "videomme_177-2"
+  ],
+  "sampling": "First frozen source in each of 18 domain-duration cells, independent of scores",
+  "profiles": [
+    "videor1_f32",
+    "auto_f32",
+    "auto_f16",
+    "base_cot_f32"
+  ],
+  "native_and_base": [
+    "full",
+    "fixed128",
+    "selected",
+    "devsafe_normalized"
+  ],
+  "auto": [
+    "full",
+    "auto",
+    "selected"
+  ],
+  "repeats": 1,
+  "purpose": "Verify real early-stop answers and complete output-token accounting against diagnostic replay. Timing claims require matched clean GPU cohorts."
+}

@@ -1,0 +1,28 @@
+{
+  "purpose": "Test sensitivity to an earlier answer candidate, and whether invoking the model's allowed deferral format changes outcomes.",
+  "model_profile": "auto_f32",
+  "gpu": 3,
+  "max_hours": 12,
+  "development_questions": 66,
+  "conditions": [
+    "canonical_initial",
+    "alternative_initial",
+    "deferred_initial"
+  ],
+  "canonical_initial": "Force a letter-only boxed initial answer matching the model's natural initial prediction, then let the model continue naturally.",
+  "alternative_initial": "Same as canonical control, changing only the option label to the next cyclic label. Choice does not consult the gold answer; the alternative is not always incorrect.",
+  "deferred_initial": "Force the officially permitted boxed Let's analyze the problem step by step. initial response, then let the model reason naturally.",
+  "comparison": "Compare canonical vs alternative to measure candidate-history sensitivity. Compare deferred vs both original and canonical controls; do not attribute all deferred/original differences purely to anchoring.",
+  "expansion_rule": "After all 66 development questions, expand to the existing 300 source-independent evaluation videos only if canonical/alternative full-answer disagreement is at least 10%, or deferred full accuracy is at least 1 percentage point above the original full baseline. Otherwise close the branch.",
+  "deferred_policy_selection": "Using development only, minimize output+probe tokens within 1 percentage point of deferred full accuracy. No initial gate: the initial response is forced and carries no model confidence.",
+  "holdout_status": "Original model outcomes on these videos are known, but intervention outcomes are unopened. This is a follow-up exploratory mechanism experiment, not a fresh untouched benchmark.",
+  "no_hypothesis_retuning_from_intervention_holdout": true,
+  "parallelization": "After the development decision, a separate worker may collect only deferred holdouts. Per-condition flock prevents concurrent writers; original selection and data are unchanged.",
+  "conditional_online_benchmark": "Benchmark the fixed deferred policy on 36 matched videos only if its 300-question exploratory accuracy is within 1pp of the original 32-frame joint controller and it uses fewer decode tokens. Otherwise close the deployment branch. No threshold refitting.",
+  "deferred_full_holdout_subset": {
+    "mmvu": 84,
+    "tempcompass": 56,
+    "selection": "First manifest entries; runtime-driven reduction with all completed records preserved."
+  },
+  "actual_deferred_policy_holdout": 300
+}

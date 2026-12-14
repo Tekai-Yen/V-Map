@@ -1,0 +1,135 @@
+{
+  "frozen_at": 1797054667.2068536,
+  "development_source": "Original 66 MMVU dev questions / 40 sources; Video-R1 only",
+  "rule": "Minimum output tokens with zero observed dev harms in each score family; no target fitting",
+  "timing_scope": "Fairness supplement after original 300-video analysis, before any completed Video-MME aggregate. Original 300 evaluations of these newly separated controls are post-hoc. Primary frozen policy remains unchanged.",
+  "base_transfer": "Use same Video-R1 thresholds without base-specific tuning",
+  "families": {
+    "raw": {
+      "policy": {
+        "name": "devsafe_raw",
+        "gate": "none",
+        "mode": "confidence",
+        "threshold": 0.8
+      },
+      "development_metrics": {
+        "policy": {
+          "name": "none_confidence_0.8",
+          "gate": "none",
+          "mode": "confidence",
+          "threshold": 0.8
+        },
+        "n": 66,
+        "accuracy": 0.6060606060606061,
+        "mean_decode_tokens": 393.9848484848485,
+        "mean_probe_input_tokens": 46.984848484848484,
+        "mean_probe_calls": 6.712121212121212,
+        "estimated_mean_seconds": 6.940593149632949,
+        "harms_vs_full": 0,
+        "gains_vs_full": 0,
+        "accuracy_delta_vs_full": 0.0,
+        "completed_full_n": 66,
+        "accuracy_delta_on_completed_full": 0.0,
+        "exit_stages": {
+          "final": 55,
+          "intermediate": 11
+        }
+      },
+      "grid": [
+        0.05,
+        0.1,
+        0.2,
+        0.35,
+        0.5,
+        0.65,
+        0.8,
+        0.9,
+        0.95,
+        0.97,
+        0.99,
+        0.95
+      ]
+    },
+    "normalized": {
+      "policy": {
+        "name": "devsafe_normalized",
+        "gate": "none",
+        "mode": "confidence",
+        "score": "normalized",
+        "threshold": 0.9
+      },
+      "development_metrics": {
+        "policy": {
+          "name": "none_normalized_0.9",
+          "gate": "none",
+          "mode": "confidence",
+          "score": "normalized",
+          "threshold": 0.9
+        },
+        "n": 66,
+        "accuracy": 0.6060606060606061,
+        "mean_decode_tokens": 184.6969696969697,
+        "mean_probe_input_tokens": 27.893939393939394,
+        "mean_probe_calls": 3.984848484848485,
+        "estimated_mean_seconds": 2.889328525239376,
+        "harms_vs_full": 0,
+        "gains_vs_full": 0,
+        "accuracy_delta_vs_full": 0.0,
+        "completed_full_n": 66,
+        "accuracy_delta_on_completed_full": 0.0,
+        "exit_stages": {
+          "intermediate": 44,
+          "final": 22
+        }
+      },
+      "grid": [
+        0.5,
+        0.65,
+        0.8,
+        0.9,
+        0.95,
+        0.99
+      ]
+    },
+    "margin": {
+      "policy": {
+        "name": "devsafe_margin",
+        "gate": "none",
+        "mode": "confidence",
+        "score": "margin",
+        "threshold": 0.75
+      },
+      "development_metrics": {
+        "policy": {
+          "name": "none_margin_0.75",
+          "gate": "none",
+          "mode": "confidence",
+          "score": "margin",
+          "threshold": 0.75
+        },
+        "n": 66,
+        "accuracy": 0.6060606060606061,
+        "mean_decode_tokens": 147.3030303030303,
+        "mean_probe_input_tokens": 24.818181818181817,
+        "mean_probe_calls": 3.5454545454545454,
+        "estimated_mean_seconds": 2.3782222700220617,
+        "harms_vs_full": 0,
+        "gains_vs_full": 0,
+        "accuracy_delta_vs_full": 0.0,
+        "completed_full_n": 66,
+        "accuracy_delta_on_completed_full": 0.0,
+        "exit_stages": {
+          "intermediate": 50,
+          "final": 16
+        }
+      },
+      "grid": [
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9
+      ]
+    }
+  }
+}

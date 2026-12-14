@@ -1,0 +1,148 @@
+{
+  "design_frozen_at_utc": "2026-12-12T22:25:11.173708+00:00",
+  "objective": "Minimum development mean output tokens subject to accuracy >= native full - 0.01 (1 percentage point); H/G, invalid and risk diagnostic only. This is an operating target, not statistical equivalence.",
+  "primary_accuracy_tolerance": 0.01,
+  "sensitivity_tolerances": [
+    0,
+    0.02
+  ],
+  "selection_data": "Original native development only: 66 questions / 40 source groups",
+  "evaluation_status": "Original 480 evaluation outcomes already inspected: all results post-hoc descriptive; NExTQA policies frozen before target outcomes are read",
+  "source_design": "configs/review3_policies.json",
+  "source_design_sha256": "d96d01db34b798aeab7ebe1bb6248f524a1a22f1bd2cd459cdaf334108c09e6c",
+  "development": {
+    "questions": 66,
+    "source_groups": 40,
+    "path": "results/round2/videor1_f32__development.jsonl",
+    "manifest": "configs/round2_manifest.json"
+  },
+  "evaluation": {
+    "questions": 480,
+    "datasets": {
+      "mmvu": 180,
+      "tempcompass": 120,
+      "videomme": 180
+    },
+    "paths": [
+      "results/round2/videor1_f32__holdout.jsonl",
+      "results/external/videor1_f32.jsonl"
+    ]
+  },
+  "schedule": [
+    0,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "thresholds": [
+    0.0,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.125,
+    0.15,
+    0.175,
+    0.2,
+    0.225,
+    0.25,
+    0.275,
+    0.3,
+    0.325,
+    0.35,
+    0.375,
+    0.4,
+    0.425,
+    0.45,
+    0.475,
+    0.5,
+    0.525,
+    0.55,
+    0.575,
+    0.6,
+    0.625,
+    0.65,
+    0.675,
+    0.7,
+    0.725,
+    0.75,
+    0.775,
+    0.8,
+    0.825,
+    0.85,
+    0.875,
+    0.9,
+    0.925,
+    0.95,
+    0.97,
+    0.975,
+    0.99,
+    0.995,
+    0.999,
+    1.0
+  ],
+  "fixed_budgets": [
+    0,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "candidate_pool": "Exactly existing 146 standard policies, no learner, threshold extension, model, frames or prompt changes",
+  "families": [
+    "raw",
+    "normalized",
+    "margin",
+    "fixed-budget",
+    "t0-only",
+    "global"
+  ],
+  "t0_only": "Existing singleton t0_margin075; no new t0 threshold grid. global contains all 146 existing policies.",
+  "tie_break": [
+    "mean_output_tokens ascending",
+    "mean_probe_input_tokens ascending",
+    "accuracy descending",
+    "policy name ascending"
+  ],
+  "fallback": "Native full when no policy in family meets accuracy floor",
+  "baseline_control": "results/round2/frozen_joint_selection.json:selection.videor1_f32.policy (native raw .35)",
+  "primary_preserved": "Original V-MAP margin .75 remains historical primary; this is a separate objective amendment",
+  "nextqa_n0_snapshot": {
+    "captured_at_utc": "2026-12-12T22:25:11.173736+00:00",
+    "counts": {
+      "native": 0,
+      "direct_boxed": 0,
+      "direct_tag": 0,
+      "auto": 0,
+      "eva": 0
+    },
+    "supervisor_updated_at": 1797114292.6388268,
+    "queues": {
+      "nextqa_native": {
+        "queue": {}
+      },
+      "nextqa_direct_boxed": {
+        "queue": {}
+      },
+      "nextqa_direct_tag": {
+        "queue": {}
+      },
+      "nextqa_auto": {
+        "queue": {}
+      },
+      "nextqa_eva": {
+        "queue": {}
+      }
+    },
+    "outcomes_opened": false
+  },
+  "cost_accounting": "Every attempted probe: 1 readout output token, 7 forwarded suffix input tokens. fixed probes once at exact budget; t0 only probes once; full has no probes. Invalid probe cannot stop but is charged. Absent checkpoint falls back to full.",
+  "runtime": "CPU-only replay; no actual online latency claim"
+}

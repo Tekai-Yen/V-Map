@@ -1,0 +1,14 @@
+{
+  "experiment": "structured_prefix_prefill_backend_optimization",
+  "purpose": "Move the deterministic answer markup prefix into the parallel prefill, then read the option label. Test fidelity rather than assuming equivalence under floating-point kernels.",
+  "prefix": "\\boxed{",
+  "fit_new_parameters": false,
+  "policy_source": "already frozen round2 auto_f32 joint policy",
+  "development_fidelity_questions": 66,
+  "paired_timing_questions": 96,
+  "prospective_fidelity_questions": 300,
+  "gpu": 2,
+  "wait_for_original_collector_completion": true,
+  "max_hours": 24,
+  "comparison": "Include both unforced and forced original auto baselines, plus matching unforced/forced joint policies. Forced markup is counted as prompt input, not generated output."
+}

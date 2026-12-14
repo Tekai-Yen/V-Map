@@ -1,0 +1,205 @@
+{
+  "frozen_at": 1797177831.3651705,
+  "manifest_sha256": "79ab8c07856ad8a51a0df6b3d072586baf5575a14ae394f62307e2977edff19f",
+  "source_sha256": {
+    "scripts/review4_see_or_think.py": "e5ecada715c638c7d4df475409f9d53a6f92513a8fbad026583da14b7d46007e",
+    "scripts/review4_see_or_think_analysis.py": "7bb97bc2bf3bda4d616902437179c4d73a812e3ad182b4414ee128c7d939bb67",
+    "scripts/review4_see_or_think_prep.py": "53cfe01d7adbf6d6c7d31a552ecd97ac74b2d2fb6ee06bd6eff3c19ceea81759",
+    "scripts/review4_runtime.py": "e033b4cea3062776f91d2d0d9bd144d1895988b745e33ead24aebd065d0590dd",
+    "scripts/review4_common.py": "6c9013e0adcf5b7bfce12476eb44b5c711dcc6841edbfbbad7e192370fdc7307",
+    "scripts/run_round1.py": "1bd2086bfc9d56e9d9371e95b655c4f821151b710e6408385416f1a8fb9ae269",
+    "scripts/round2_policy.py": "0bdd6d99cdea1c362a3d5cca6fbc62f6bdf48a27937637031b2e7cace0d23f59",
+    "scripts/common.py": "c0571b98c19f430b5588f537ef81763c9dfce7cdd0fa88b5fb8fa261b0550b7e",
+    "scripts/prepare_review4_holmes.py": "82cf7b5f1978e469f12f97d7e24fec93f294ae1e1f0748c36ac7160f5d005996",
+    "scripts/prepare_external.py": "c53b51dfb4d0c55cdc6aa5fad2b4d388c74f81a78cd35c1544a6e099b92dea2a"
+  },
+  "model": {
+    "id": "Video-R1/Video-R1-7B",
+    "revision": "e6840e4cdc86b484b05aacdcb5c88ad3d7ef3d76",
+    "path": "/tmp/tekai324_deer/models/Video-R1-7B",
+    "processor_path": "/tmp/tekai324_deer/models/Video-R1-7B-processor-compat",
+    "answer_format": "answer_tag"
+  },
+  "frames": {
+    "direct32": 32,
+    "native32": 32,
+    "direct64": 64
+  },
+  "max_pixels": 100352,
+  "min_pixels": 12544,
+  "max_new_tokens": 2048,
+  "native_checkpoints": [
+    0,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "attention_implementation": "sdpa (unchanged); 4D boolean mask only for view probes",
+  "readout": {
+    "suffix": "<answer",
+    "label_tokens": [
+      ">A",
+      ">B",
+      ">C",
+      ">D",
+      ">E",
+      ">F"
+    ],
+    "note": "Direct32 greedily emits \"<\", \"answer\", \">X\"; readout reads the merged >X tokens. Normalized over six options."
+  },
+  "views": [
+    {
+      "name": "even",
+      "kind": "even"
+    },
+    {
+      "name": "odd",
+      "kind": "odd"
+    },
+    {
+      "name": "rand_a",
+      "kind": "random_half",
+      "seed": 20261215
+    },
+    {
+      "name": "rand_b",
+      "kind": "random_half",
+      "seed": 20261216
+    }
+  ],
+  "view_unit": "Qwen2.5-VL temporal group (2 sampled frames); 32 frames -> 16 groups; each view keeps 8.",
+  "extra_readouts": [
+    "full (standard path)",
+    "full_4d (explicit all-visible mask, equivalence check)",
+    "text (all video tokens hidden)"
+  ],
+  "actions": {
+    "direct32": "direct_tag prompt, 32 frames, greedy generation (same as review4 direct32)",
+    "fixed32": "native32 trajectory, readout at 32 thought tokens; invalid/early end -> native final (round2_policy.replay_dense fixed budget 32)",
+    "direct64": "direct_tag prompt, 64 frames, separate prefill (same as review4 direct64)",
+    "full": "native32 full reasoning final answer"
+  },
+  "comparators_logged": {
+    "vmap075": {
+      "name": "V-MAP075",
+      "gate": "none",
+      "mode": "confidence",
+      "score": "margin",
+      "threshold": 0.75
+    }
+  },
+  "analysis": {
+    "actions": [
+      "direct32",
+      "fixed32",
+      "direct64",
+      "full"
+    ],
+    "single_baselines_for_reference": [
+      "direct32",
+      "fixed32",
+      "direct64"
+    ],
+    "router": "if perceptual_mi > tau_see -> direct64; elif aleatoric > tau_think -> think_action; else direct32",
+    "router_features_used": [
+      "perceptual_mi",
+      "aleatoric"
+    ],
+    "logged_not_routed": [
+      "full_margin",
+      "visual_reliance_kl",
+      "total",
+      "view_answer_agreement"
+    ],
+    "grid": {
+      "see_quantiles": [
+        0.0,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95,
+        null
+      ],
+      "think_quantiles": [
+        0.0,
+        0.25,
+        0.5,
+        0.7,
+        0.85,
+        null
+      ],
+      "think_actions": [
+        "fixed32",
+        "full"
+      ],
+      "quantile_semantics": "thresholds = dev feature quantiles (outcome-free); 0.0 -> -inf (always), None -> +inf (never)"
+    },
+    "ltt": {
+      "epsilon": 0.03,
+      "delta": 0.1,
+      "loss": "l_i=(1[policy wrong]-1[B wrong]+1)/2 in [0,1]; H0: E[l] >= (epsilon+1)/2, i.e. acc(B)-acc(policy) >= epsilon",
+      "reference_B": "single baseline in {direct32,fixed32,direct64} with highest dev accuracy (tie: lower mean cost); data-dependent choice is conservative for the router",
+      "p_value": "Waudby-Smith--Ramdas hedged-capital (predictable plug-in, c=0.75), order by sha256(id)",
+      "multiplicity": "fixed-sequence testing at level delta, ordered by fraction of dev items routed away from B (features only), ties by config key; stop at first non-rejection",
+      "selection": "among valid configs, lowest mean composed seconds; tie -> higher dev accuracy"
+    },
+    "ablation": "total-entropy-only router with the same structure (total replaces both MI and aleatoric), same grid quantiles and LTT",
+    "cost": "composed per-item wall seconds: router = direct32 preprocess+prefill + all probe readouts (full, 4 views, text) + chosen action; direct32 action adds its decode; fixed32/full use native replay_dense estimated_seconds; direct64 = its preprocess+prefill+decode. Secondary: generated tokens.",
+    "early_kill": {
+      "oracle3_gain_min": 0.03,
+      "auroc": "perceptual MI vs 1[direct64 correct and direct32 wrong], 95% bootstrap CI lower bound must exceed 0.5",
+      "nontrivial_policy": "at least two actions each receive >=5% of dev items",
+      "rule": "if kill: FINDINGS negative; run frozen test only if dev policy non-trivial"
+    },
+    "success": "test router accuracy minus best test single in {direct32,fixed32,direct64}: paired bootstrap 95% CI lower > 0, AND router mean composed seconds <= that baseline",
+    "bootstrap": {
+      "reps": 10000,
+      "seed": 20261214,
+      "unit": "source (one question per source)"
+    }
+  },
+  "max_gpu_memory_fraction": 0.24,
+  "min_free_mib": 28000,
+  "resource_amendment": "User-authorized 2026-12-13/14 (via coordinator): admission min free lowered to 28000 MiB; memory fraction .24, two observations 20 s apart, one worker per GPU, never stop other processes. User accepts risk to co-located jobs.",
+  "admission_observations": 2,
+  "admission_interval_s": 20,
+  "max_attempts_per_item": 2,
+  "max_launches_per_shard": 3,
+  "shards": 2,
+  "shard_rule": "sorted id index modulo 2 within split; no outcomes",
+  "deadline": "2026-12-15T12:00:00+08:00",
+  "gold_isolation": "answer/Explanation removed before model input; gold attached after generation",
+  "timing": "Per-component wall seconds with torch.cuda.synchronize on shared GPUs: diagnostic only, not isolated latency.",
+  "limitations": [
+    "View masking hides cached visual KV only; later-layer KV of visible positions already mixes masked-frame information (approximation, not true removal).",
+    "Dev uses official Holmes train split videos (test split exhausted); test uses fresh test-split sources, 18/type."
+  ],
+  "splits": {
+    "dev": 210,
+    "test": 126
+  },
+  "amendments": [
+    {
+      "at": "2026-12-14T00:22:32+08:00",
+      "file": "scripts/review4_see_or_think.py",
+      "old_sha256": "c4a508b2aa15a81e5ca5531b79444e29bbc4b5d2322793935f1e15899f6438b0",
+      "new_sha256": "fcbdbb186dbb157f5d63ea5dc4562ea82bb84d6b634a08d60d84c54e3fcf0b73",
+      "change": "Wrap direct32_with_probes call in torch.inference_mode(); smoke OOMed at 0.24 memory cap because autograd retained vision-encoder activations. No change to inputs, probes, scoring, manifest, or thresholds. Zero dev/test records existed.",
+      "by": "root session"
+    },
+    {
+      "at": "2026-12-14T00:28:02+08:00",
+      "file": "scripts/review4_see_or_think.py",
+      "old_sha256": "fcbdbb186dbb157f5d63ea5dc4562ea82bb84d6b634a08d60d84c54e3fcf0b73",
+      "new_sha256": "e5ecada715c638c7d4df475409f9d53a6f92513a8fbad026583da14b7d46007e",
+      "change": "Move inference_mode into direct32_with_probes itself (smoke also called it directly). Same science; zero dev/test records.",
+      "by": "root session"
+    }
+  ]
+}
