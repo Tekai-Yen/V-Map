@@ -4,6 +4,8 @@
 
 **隊友開始前請讀 [目前進度](docs/STATUS.md) 與 [實驗日誌](docs/EXPERIMENT_LOG.md)。每次新增／修改實驗、修正評分、得到結果或結束工作，都必須更新兩份文件，保留失敗、阻塞與負面結果。** 協作規範見 [CONTRIBUTING](CONTRIBUTING.md)。
 
+下一步研究與交接：[分階段研究計畫](docs/RESEARCH_PLAN.md)（規劃完成，尚未啟動新實驗）。
+
 導覽：[程式地圖](docs/CODE_MAP.md) · [環境與重現限制](docs/REPRODUCIBILITY.md) · [See-or-Think 結果](docs/SEE_OR_THINK_RESULTS.md) · [公開範圍](docs/PUBLICATION.md)
 
 ## CPU 快速檢查

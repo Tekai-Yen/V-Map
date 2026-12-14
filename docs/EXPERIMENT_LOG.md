@@ -50,3 +50,20 @@ freeze／執行／驗證命令（未實際執行須註明）：
 - 遠端 clone 實跑：`python scripts/project.py status`／`test`／`verify`，27項通過、1項因缺歷史 manifest 跳過、40個 SHA checks 通過。單題 `--dry-run` 通過且列出缺少的外部資產；`paper` 因缺內部 snapshots 如預期拒絕（returncode2）。
 - 未執行新模型或 GPU 實驗。公開 summary 是回溯聚合，PDF尚未整合新 See-or-Think 審核；權重、影片、完整題目、raw 與私有 paper source archive 不隨版提供。
 - 本次後續提交只同步發布紀錄、clone 指令和 CPU 驗證摘要；保留初始 commit 作為上述遠端測試的精確版本。隊友接手後務必同時更新本日誌與 STATUS.md。
+
+## 2026-12-15：研究延伸規劃開始（未啟動實驗）
+
+- owner：主 agent 整合；evidence／statistics／literature 三個隔離 agent 分別只負責 `docs/planning/` 下獨立核對文件。使用者要求本輪先規劃，下一個 session 再落實。
+- 假說與 scope：評估「推理前綴形成後，時間性視覺證據對答案的受控影響，是否能區分有益與有害續推」。先查既有事件定義、近鄰文獻、介入有效性與正對照，不預設 visual drift 為真。
+- 狀態：planning；不啟動 GPU、下載大型資產、排程 worker、改 frozen sources／既有 primary results 或 paper。新實驗的 sample manifests／source hashes／量測驗證尚未凍結。
+- 預定交付：`docs/RESEARCH_PLAN.md`、`configs/review5_plan.json`、更新 STATUS／HANDOFF；完整命令待新 adapter 實作後才能標記 runnable。原主佇列及負面分支保持完成／關閉。
+
+## 2026-12-15：研究延伸規劃交付（planning complete；執行仍planned）
+
+- owner：主agent整合，evidence／statistics／literature三個agent隔離核對。交付 [RESEARCH_PLAN.md](RESEARCH_PLAN.md)、`configs/review5_plan.json` 與三份 `docs/planning/*20261215.md`。主文已交由statistics agent複核階段／樣本上限，修正確認條件循環及DeltaV必須有預期負方向；沒有把planning JSON當frozen science protocol。
+- 既有證據獨立CPU核對：660來源，434兩者對、160兩者錯、32rescue、34ruin；負t32 margin條件AUROC=.503676，637有效readouts，66事件均有效。各dataset方向不同，不能從pooled .504推出所有confidence無資訊。799/799是VideoAuto雙box條件統計；text-only未全面配對原660。
+- 文獻核對新增最接近When Thinking Drifts／Video-R2／TVC等，拒絕「首個video drift／attention／faithfulness」敘事；候選研究改為固定可見prefix的影片×文字交叉介入，分開claimed grounding、attention與條件介入效應，並預先列正確摘要／錨定／取樣不足等替代解釋。新穎性仍待protocol逐項比對。
+- 下一session階段：有效性smoke → 舊66＋66stable回溯探索及96來源正對照校準 → 通過閘門才做新32pairs／2模型機制pilot。明示全影片交換不等於逐幀因果定位；局部時間歸因需獨立標註及後續確認。
+- 樣本／成本上限：P1A最多396主teacher-forced readouts＋132純文字先驗＋132額外控制；P1B96×2×3最多576完整requests（僅一個事前固定modality block）；P2最多384生成＋640教師強制／控制forwards。新session建議累積GPU≤24h，smoke估算超額就不開後續階段。上限不是實際已完成數，也不保證全部階段能在預算內完成。
+- 統計：3pp配對差異需求依discordance .10/.20/.30/.50約870/1742/2614/4359獨立來源，cluster／多重比較另計；32pairs只作pilot。66事件AUC下界未過.60記inconclusive，不當作機制不存在；正控制校準不等於新來源確認。
+- 實際完成：規劃、文獻查核、既有CPU證據核對與文件一致性檢查。**新GPU=0，新模型推論=0，新樣本manifest=未建立，新協定／執行source hashes=未凍結，新adapter=未實作。** 沒有改既有frozen程式／primary scores／原PDF／ready marker。下一owner依HANDOFF的新段落落實，每階段同步STATUS與本日誌。

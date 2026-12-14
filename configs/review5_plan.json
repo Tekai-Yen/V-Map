@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "plan_id": "review5_prefix_temporal_evidence_20261215",
+  "date": "2026-12-15",
+  "timezone": "Asia/Taipei",
+  "status": "planning_complete_not_execution_frozen",
+  "human_plan": "docs/RESEARCH_PLAN.md",
+  "execution_authorized_this_turn": false,
+  "new_gpu_jobs_launched": 0,
+  "science_protocol_frozen": false,
+  "sample_manifest": null,
+  "execution_source_hashes": null,
+  "goal": "Test controlled temporal visual evidence dependence after a fixed visible thought prefix; distinguish continuation rescue/ruin beyond same-time confidence without presupposing visual drift.",
+  "old_evidence_role": "Previously inspected discovery only; completed original queues and closed negative branches must not be restarted.",
+  "budget": {
+    "proposed_next_session_cumulative_gpu_hours": 24,
+    "include_smoke_failures_and_retries": true,
+    "shared_card_times": "diagnostic_only",
+    "resource_admission": "Read current local resource policy and live processes before any launch; never stop unrelated jobs."
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "status": "planned",
+      "name": "assay_validity_and_adapter_preflight",
+      "max_sources": 6,
+      "max_smoke_cycles": 2,
+      "max_forward_units_total": 192,
+      "entry": "CPU implementation and explicit new source/config amendment",
+      "exit_gate": [
+        "sham replay and token boundary verified",
+        "gold isolated",
+        "video/timestamp/tensor manipulation verified",
+        "visual positive control measurable"
+      ],
+      "failure": "technical-invalid; do not infer absence of a mechanism"
+    },
+    {
+      "id": "P1A",
+      "status": "planned",
+      "name": "retrospective_discovery",
+      "n_old_discordant": 66,
+      "n_stable_correct": 33,
+      "n_stable_wrong": 33,
+      "primary_thought_checkpoint": 32,
+      "conditions": [
+        "intact",
+        "no_video_same_visible_prefix",
+        "temporal_block_permutation"
+      ],
+      "max_primary_teacher_forced_readouts": 396,
+      "max_question_only_readouts": 132,
+      "max_additional_sham_or_diagnostic_readouts": 132,
+      "attention_optional_max_sources": 24,
+      "report": "Discovery only; four strata and dataset heterogeneity; same-time confidence; no inference of deployment utility"
+    },
+    {
+      "id": "P1B",
+      "status": "planned",
+      "name": "positive_reasoning_control_calibration",
+      "candidate_checkpoints": [
+        "Video-R1/Video-R1-7B",
+        "official Video-R2-7B: verify exact HF id and revision before download"
+      ],
+      "first_dataset": "VideoMathQA: audit official inputs and access first",
+      "access_only_fallback": "Video-MMMU only with authorized complete video/query-image/A-J support; never switch because of outcome",
+      "proposed_independent_calibration_sources": 96,
+      "policies": [
+        "same-checkpoint direct",
+        "same-checkpoint fixed32 readout",
+        "same-checkpoint full"
+      ],
+      "max_generation_requests": 576,
+      "subtitles": "Separate official subtitle and visual-only blocks; this cap covers one predeclared block only",
+      "progress_rule": "Full approximately >=5pp above both direct and fixed32 is a development resource criterion, not confirmed positive effect; report paired CI and label wide CI inconclusive"
+    },
+    {
+      "id": "P2",
+      "status": "planned_conditional",
+      "name": "new_pair_factorial_assay",
+      "requires": [
+        "P0 valid",
+        "P1A reviewed",
+        "P1B positive-control progress or explicit narrower-scope amendment",
+        "nearest-work novelty matrix reviewed"
+      ],
+      "new_pairs": 32,
+      "members": 64,
+      "models": 2,
+      "sampling": "Hash pair IDs before new outputs; exclude previous pair/source inventories",
+      "primary_checkpoints": [
+        0,
+        32
+      ],
+      "matrix": "current video vA/vB crossed with fixed visible prefix rA/rB, always complete re-prefill",
+      "primary_outcome": "DeltaV = V_32 - V_0; V_t averages signed same-prefix video-induced option-a probability changes",
+      "secondary_outcome": "T_t averages signed same-video prefix-induced option-a probability changes",
+      "minimal_interesting_probability_contrast_proposed": -0.05,
+      "uncertainty": "pair-cluster bootstrap; proposed 10000 draws with seed20261215, finalize before generation",
+      "max_generation_requests": 384,
+      "max_teacher_forced_or_control_forwards": 640,
+      "scope": "Controlled visible-prefix dependence under conflict; not full natural-CoT faithfulness or deployable router",
+      "hypothesis_direction": "H1: DeltaV <= -0.05; positive direction is alternative, not original-hypothesis success",
+      "primary_model_proposed": "Video-R2; finalize pin before generation; Video-R1 is predeclared replication",
+      "temporal_scope_limit": "Whole-pair video replacement does not localize causal frames; require independent temporal annotations/local interventions before temporal mechanism claim"
+    },
+    {
+      "id": "P3",
+      "status": "not_scheduled",
+      "name": "powered_confirmation_and_optional_one_intervention",
+      "requires": [
+        "valid measurable assay",
+        "P1B promising positive-control calibration",
+        "clear novelty and confound controls",
+        "fixed-N power calculation and execution freeze"
+      ],
+      "sample_n": null,
+      "third_model": "Different architecture only after gates; verify native video and modes",
+      "method_search_cap": 1,
+      "exclude": "No big frames/resolution/voting sweep and no new heuristic threshold grid",
+      "positive_control_confirmation": "Separately confirm positive reasoning gain on new predeclared sources in this confirmation phase, not prerequisite to preparing it"
+    }
+  ],
+  "reporting_states": [
+    "planned",
+    "implemented",
+    "CPU-validated",
+    "frozen",
+    "running",
+    "complete",
+    "audited",
+    "technical-invalid",
+    "promising",
+    "inconclusive",
+    "negative-with-scope"
+  ],
+  "planned_new_script_names_not_existing_commands": [
+    "scripts/review5_interventions.py",
+    "scripts/review5_positive_control.py",
+    "scripts/audit_review5.py"
+  ],
+  "must_record": [
+    "source/config/model/processor revisions and hashes",
+    "pre-outcome sample selection and source clusters",
+    "prefix attainability and missing failures",
+    "all visual encoder/prefill/probe/re-prefill costs",
+    "main effect and paired CI; no optional ordinary-CI stopping",
+    "STATUS and EXPERIMENT_LOG updates before and after each stage"
+  ],
+  "independent_planning_notes": {
+    "docs/planning/EVIDENCE_CHECK_20261215.md": "62e680a43b2931923240dd60209a3e36898a79ab84721f385c3bca795f6ce72d",
+    "docs/planning/LITERATURE_CHECK_20261215.md": "33888368999e94447d541c7cb0a3c9ea101d573806ba1f10342ac2e3c02e22c0",
+    "docs/planning/STATISTICAL_DESIGN_20261215.md": "b0408c5caf9ce9777a25804342096050494a7d9528ef972cb8eb88f11682316a"
+  }
+}
