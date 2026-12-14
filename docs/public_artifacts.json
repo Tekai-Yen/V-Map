@@ -1,7 +1,8 @@
 {
   "files": {
     "results/public/summary.json": "1b6a6bef82d3a580ecb5cae9ba36157e11c7517e2d0ac19271972d4efea4f13b",
-    "paper/report.pdf": "3ef69f8001d9ff55f6bb322d6a169d53ff3fd6e77ccc0e829f92636ed89d4587"
+    "paper/report.pdf": "3ef69f8001d9ff55f6bb322d6a169d53ff3fd6e77ccc0e829f92636ed89d4587",
+    "results/public/release_checks.json": "74cfec1a054dda51f96518f524fe37b98459590b157c1f06d4c85b2ca1ea63e6"
   },
   "scope": "Public curated aggregates and inspected PDF, not the full private evidence archive."
 }

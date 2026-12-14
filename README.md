@@ -11,6 +11,8 @@
 建議 Python 3.11 以上。以下不載入模型、不開 GPU 工作：
 
 ```bash
+git clone https://github.com/Tekai-Yen/V-Map.git
+cd V-Map
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install numpy

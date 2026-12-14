@@ -22,4 +22,25 @@ cache/
 caches/
 logs/
 configs/*manifest*.json
-results/review*/
+results/*
+!results/public/
+
+# Historical generated annotations and private operational amendments
+configs/ablation_manifest.json
+configs/evathink_validation.json
+configs/external_validation.json
+configs/review3_auto_simple_latency.json
+configs/review3_direct.initial.json
+configs/review3_direct.json
+configs/review3_latency.json
+configs/review3_nextqa.json
+configs/review4_holmes_latency.json
+configs/review4_holmes_manifest.json
+configs/review4_mvp_manifest.json
+configs/review4_mvp_selection.json
+configs/review4_see_or_think_manifest.json
+configs/round1_manifest.json
+configs/round2_manifest.json
+configs/tempcompass_manifest.json
+configs/review3_resource_policy.json
+configs/review3_scoring_amendment*.json

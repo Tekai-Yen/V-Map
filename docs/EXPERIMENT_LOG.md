@@ -42,3 +42,11 @@ freeze／執行／驗證命令（未實際執行須註明）：
 - `python scripts/project.py verify`：38個 frozen source bindings 加 PDF／公開摘要共40個 SHA checks 通過；私有 source ZIP 不提供，明示 unavailable。這不是新 raw 科學審核。
 - `status` 與 `run_video_qa.py --dry-run` 通過；範例影片／本機權重缺少如實列出，未載入模型。`project.py paper` 因缺私有 snapshot 如預期回傳2，不宣稱重建成功。
 - GitHub owner 已透過現有 SSH 確認；建立 repo 所需 API 登入尚待完成。遠端尚未建立，下一步建立乾淨提交、clone 核對與公開推送。
+
+## 2026-12-15：GitHub 公開發布與遠端 clone 驗證完成
+
+- owner：發布協作者。公開 repo：[Tekai-Yen/V-Map](https://github.com/Tekai-Yen/V-Map)，預設分支 `main`；GitHub API 確認 `private=false`。
+- 初始發布 commit：`a4d830ad3909909bbd00f8ded68cd3f5ab7e7f95`。從 GitHub HTTPS 重新 clone，160個 tracked files 逐檔 SHA 與發布 allowlist 一致；不是拿原機完整資料當公開環境測試。
+- 遠端 clone 實跑：`python scripts/project.py status`／`test`／`verify`，27項通過、1項因缺歷史 manifest 跳過、40個 SHA checks 通過。單題 `--dry-run` 通過且列出缺少的外部資產；`paper` 因缺內部 snapshots 如預期拒絕（returncode2）。
+- 未執行新模型或 GPU 實驗。公開 summary 是回溯聚合，PDF尚未整合新 See-or-Think 審核；權重、影片、完整題目、raw 與私有 paper source archive 不隨版提供。
+- 本次後續提交只同步發布紀錄、clone 指令和 CPU 驗證摘要；保留初始 commit 作為上述遠端測試的精確版本。隊友接手後務必同時更新本日誌與 STATUS.md。

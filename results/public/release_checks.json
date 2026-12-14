@@ -1,0 +1,34 @@
+{
+  "repo": "https://github.com/Tekai-Yen/V-Map",
+  "visibility": "PUBLIC",
+  "tracked_files": 160,
+  "all_allowlist_hashes_match": true,
+  "tests": {
+    "status": {
+      "returncode": 0,
+      "expected": 0
+    },
+    "contracts": {
+      "returncode": 0,
+      "expected": 0,
+      "passed": 27,
+      "skipped_missing_manifest": 1
+    },
+    "integrity": {
+      "returncode": 0,
+      "expected": 0,
+      "sha256_checks": 40
+    },
+    "demo_dry_run": {
+      "returncode": 0,
+      "expected": 0
+    },
+    "paper_missing_snapshots": {
+      "returncode": 2,
+      "expected": 2
+    }
+  },
+  "scope": "Fresh HTTPS clone CPU checks only; no GPU inference or external raw science reaudit.",
+  "verified_initial_release_commit": "a4d830ad3909909bbd00f8ded68cd3f5ab7e7f95",
+  "followup_scope": "Subsequent documentation commit records these checks; no frozen runtime or configuration changes."
+}
